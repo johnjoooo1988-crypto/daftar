@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1E293B">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="دَفْتَر | Daftar">
+    <title>دَفْتَر (Daftar) — مساحة إعداد العظات والموضوعات</title>
+    <!-- Custom App Logo / Icon (SVG Data URI for Favicon & Mobile Install) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%231E293B'/%3E%3Crect x='8' y='8' width='104' height='104' rx='22' fill='none' stroke='%23D4AF72' stroke-opacity='0.28' stroke-width='2'/%3E%3Cpath d='M30 82C30 78 36 74 48 74C55 74 58 77 60 81C62 77 65 74 72 74C84 74 90 78 90 82' fill='none' stroke='%23D4AF72' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M60 81V55' stroke='%23D4AF72' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M42 63L77 28C82 23 89 26 86 35C82 47 72 56 59 61L42 63Z' fill='%23D4AF72'/%3E%3Cpath d='M42 63L65 40' stroke='%231E293B' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%231E293B'/%3E%3Crect x='8' y='8' width='104' height='104' rx='22' fill='none' stroke='%23D4AF72' stroke-opacity='0.28' stroke-width='2'/%3E%3Cpath d='M30 82C30 78 36 74 48 74C55 74 58 77 60 81C62 77 65 74 72 74C84 74 90 78 90 82' fill='none' stroke='%23D4AF72' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M60 81V55' stroke='%23D4AF72' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M42 63L77 28C82 23 89 26 86 35C82 47 72 56 59 61L42 63Z' fill='%23D4AF72'/%3E%3Cpath d='M42 63L65 40' stroke='%231E293B' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        alabaster: '#F8F7F4',
+                        'sidebar-light': '#F2F0EC',
+                        'sidebar-dark': '#14171D',
+                        sandBorder: '#E5E1D8',
+                        slateInk: '#1E293B',
+                        'stoneText-primary': '#1C1917',
+                        'stoneText-secondary': '#6B665E',
+                        'obsidian-bg': '#0F1115',
+                        'obsidian-surface': '#171A21',
+                        'obsidian-border': '#262B36',
+                        bronze: {
+                            light: '#B48A4E',
+                            dark: '#D4AF72'
+                        }
+                    },
+                    boxShadow: {
+                        soft: '0 2px 10px rgba(28, 25, 23, 0.04)',
+                        'soft-lg': '0 10px 30px rgba(28, 25, 23, 0.08)'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Cairo, IBM Plex Sans Arabic, Tajawal, Amiri, Noto Kufi Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        .font-reading {
+            font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+        }
+        /* Rich Text Editor Styling */
+        .rich-editor {
+            min-height: 360px;
+            outline: none;
+            line-height: 1.95;
+        }
+        .rich-editor:empty:before {
+            content: attr(data-placeholder);
+            color: rgba(120, 113, 108, 0.55);
+            pointer-events: none;
+            display: block;
+        }
+        .rich-editor h1, .presenter-rich h1 {
+            font-size: 1.75em;
+            font-weight: 800;
+            margin: 0.7em 0 0.35em;
+            line-height: 1.4;
+        }
+        .rich-editor h2, .presenter-rich h2 {
+            font-size: 1.38em;
+            font-weight: 700;
+            margin: 0.65em 0 0.3em;
+            color: #B48A4E;
+            line-height: 1.45;
+        }
+        .dark .rich-editor h2, .presenter-rich h2 {
+            color: #D4AF72;
+        }
+        .rich-editor h3, .presenter-rich h3 {
+            font-size: 1.18em;
+            font-weight: 700;
+            margin: 0.55em 0 0.25em;
+        }
+        .rich-editor p, .presenter-rich p {
+            margin: 0.4em 0;
+        }
+        .rich-editor ul, .presenter-rich ul {
+            list-style-type: disc;
+            padding-right: 1.6em;
+            margin: 0.5em 0;
+        }
+        .rich-editor ol, .presenter-rich ol {
+            list-style-type: decimal;
+            padding-right: 1.6em;
+            margin: 0.5em 0;
+        }
+        .rich-editor li, .presenter-rich li {
+            margin: 0.25em 0;
+        }
+        .rich-editor blockquote, .presenter-rich blockquote {
+            border-right: 4px solid #B48A4E;
+            background: rgba(180, 138, 78, 0.08);
+            padding: 0.85em 1.2em;
+            margin: 0.9em 0;
+            border-radius: 0.65rem;
+            font-family: 'Amiri', serif;
+            font-size: 1.15em;
+            line-height: 1.85;
+        }
+        .dark .rich-editor blockquote, .presenter-rich blockquote {
+            border-right-color: #D4AF72;
+            background: rgba(212, 175, 114, 0.1);
+        }
+        .rich-editor hr, .presenter-rich hr {
+            border: none;
+            border-top: 1px solid #E6E2DA;
+            margin: 1.25em 0;
+        }
+        .dark .rich-editor hr, .presenter-rich hr {
+            border-top-color: #262B36;
+        }
+        .rich-editor a, .presenter-rich a {
+            color: #B48A4E;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .dark .rich-editor a, .presenter-rich a {
+            color: #D4AF72;
+        }
+        .toolbar-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 0.5rem;
+            transition: all 0.15s ease;
+        }
+        .toolbar-btn:hover {
+            background: rgba(180, 138, 78, 0.14);
+            color: #B48A4E;
+        }
+        .dark .toolbar-btn:hover {
+            background: rgba(212, 175, 114, 0.16);
+            color: #D4AF72;
+        }
+        /* Refined Subtle Scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(120, 113, 108, 0.22);
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(120, 113, 108, 0.4);
+        }
+        .glass-header {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        /* Print Styles */
+        @media print {
+            body * { visibility: hidden; }
+            #print-area, #print-area * { visibility: visible; }
+            #print-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                color: #000 !important;
+                background: #fff !important;
+                padding: 2.5rem;
+                font-family: 'IBM Plex Sans Arabic', sans-serif;
+            }
+        }
+    </style>
+</head>
+<body class="bg-alabaster text-stoneText-primary dark:bg-obsidian-bg dark:text-[#F4F4F5] transition-colors duration-300 h-screen flex flex-col md:flex-row overflow-hidden">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-6 left-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-[2px] z-30 hidden md:hidden" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar Navigation (Warm Minimalist Light / Obsidian Dark) -->
+    <aside id="sidebar" class="fixed md:static inset-y-0 right-0 z-40 w-72 bg-sidebar-light dark:bg-sidebar-dark border-l border-sandBorder dark:border-obsidian-border text-stoneText-primary dark:text-[#F4F4F5] flex flex-col transition-transform duration-300 transform translate-x-full md:translate-x-0 shrink-0">
+        <!-- Brand Header -->
+        <div class="px-5 py-5 flex items-center justify-between border-b border-sandBorder/80 dark:border-obsidian-border">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl shadow-soft overflow-hidden shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="w-full h-full">
+                        <rect width="120" height="120" rx="28" fill="#1E293B"/>
+                        <rect x="8" y="8" width="104" height="104" rx="22" fill="none" stroke="#D4AF72" stroke-opacity="0.3" stroke-width="2.5"/>
+                        <path d="M30 82C30 78 36 74 48 74C55 74 58 77 60 81C62 77 65 74 72 74C84 74 90 78 90 82" fill="none" stroke="#D4AF72" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M60 81V55" stroke="#D4AF72" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M42 63L77 28C82 23 89 26 86 35C82 47 72 56 59 61L42 63Z" fill="#D4AF72"/>
+                        <path d="M42 63L65 40" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-bold text-[16px] tracking-tight leading-tight flex items-center gap-1.5">
+                        دَفْتَر
+                        <span class="text-[10px] font-medium text-bronze-light dark:text-bronze-dark tracking-wide">Daftar</span>
+                    </h1>
+                    <p class="text-[11px] text-stoneText-secondary dark:text-[#9CA3AF]">مساحة إعداد العظات</p>
+                </div>
+            </div>
+            <button onclick="toggleSidebar()" class="md:hidden text-stoneText-secondary dark:text-gray-400 hover:text-stoneText-primary dark:hover:text-white p-1 rounded-lg">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <!-- Sidebar Scrollable Content -->
+        <div class="flex-1 overflow-y-auto px-3 py-4 space-y-6">
+            <!-- Primary Navigation -->
+            <div class="space-y-1">
+                <button onclick="selectSection('all')" id="nav-all" class="nav-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-all">
+                    <span class="flex items-center gap-2.5">
+                        <i data-lucide="layers" class="w-4 h-4"></i>
+                        الرئيسية / كل الملفات
+                    </span>
+                    <span id="count-all" class="text-[11px] px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-stoneText-secondary dark:text-gray-300">0</span>
+                </button>
+                <button onclick="selectSection('vault')" id="nav-vault" class="nav-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-all">
+                    <span class="flex items-center gap-2.5">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-bronze-light dark:text-bronze-dark"></i>
+                        بنك القصص والمقتطفات
+                    </span>
+                    <span id="count-vault" class="text-[11px] px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-stoneText-secondary dark:text-gray-300">0</span>
+                </button>
+            </div>
+
+            <!-- Folders Section -->
+            <div>
+                <div class="flex items-center justify-between px-3 mb-2">
+                    <span class="text-[11px] font-bold text-stoneText-secondary dark:text-[#9CA3AF] tracking-wider">المجلدات</span>
+                    <button onclick="openNewFolderModal()" title="مجلد جديد" class="text-stoneText-secondary dark:text-gray-400 hover:text-bronze-light dark:hover:text-bronze-dark transition-colors p-1 rounded-md hover:bg-black/5 dark:hover:bg-white/5">
+                        <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+                <div id="folders-tree" class="space-y-0.5">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+
+            <!-- Quick Filters / Tags -->
+            <div>
+                <div class="px-3 mb-2">
+                    <span class="text-[11px] font-bold text-stoneText-secondary dark:text-[#9CA3AF] tracking-wider">الوسوم السريعة</span>
+                </div>
+                <div id="sidebar-tags" class="flex flex-wrap gap-1.5 px-2">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="px-4 py-3.5 border-t border-sandBorder/80 dark:border-obsidian-border space-y-2.5">
+            <button onclick="exportBackupJSON()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-white dark:bg-obsidian-surface border border-sandBorder dark:border-obsidian-border text-stoneText-primary dark:text-gray-200 text-xs font-bold hover:border-bronze-light dark:hover:border-bronze-dark transition-colors">
+                <i data-lucide="download" class="w-3.5 h-3.5 text-bronze-light dark:text-bronze-dark"></i>
+                تصدير نسخة احتياطية (Backup)
+            </button>
+            <button onclick="openMobileExportModal()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-slateInk dark:bg-bronze-dark text-white dark:text-obsidian-bg text-xs font-bold shadow-soft hover:opacity-90 transition-opacity">
+                <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                تثبيت للموبايل / استعادة البيانات
+            </button>
+            <div class="text-[11px] text-stoneText-secondary dark:text-[#9CA3AF] flex items-center justify-between">
+                <span class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    حفظ تلقائي محلي
+                </span>
+                <button onclick="resetDemoData()" class="hover:text-bronze-light dark:hover:text-bronze-dark transition-colors" title="استعادة البيانات التجريبية">إعادة ضبط</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <main class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+        <!-- Refined Glassmorphic Top Bar -->
+        <header class="glass-header bg-alabaster/85 dark:bg-obsidian-bg/85 border-b border-sandBorder dark:border-obsidian-border px-4 md:px-7 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 z-20">
+            <div class="flex items-center gap-3 flex-1 min-w-[200px]">
+                <button onclick="toggleSidebar()" class="md:hidden p-2 rounded-lg border border-sandBorder dark:border-obsidian-border bg-white dark:bg-obsidian-surface text-stoneText-primary dark:text-gray-200">
+                    <i data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+                <!-- Instant Live Search -->
+                <div class="relative flex-1 max-w-md">
+                    <i data-lucide="search" class="w-4 h-4 absolute right-3.5 top-1/2 -translate-y-1/2 text-stoneText-secondary/70 dark:text-gray-500"></i>
+                    <input id="search-input" type="text" oninput="handleSearch(this.value)" placeholder="ابحث في العناوين، المحتوى، أو الوسوم..." class="w-full pr-10 pl-4 py-1.5 text-sm bg-white dark:bg-obsidian-surface border border-sandBorder dark:border-obsidian-border focus:border-bronze-light dark:focus:border-bronze-dark rounded-lg outline-none transition-all placeholder:text-stoneText-secondary/60 dark:placeholder:text-gray-500 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <!-- View Switcher -->
+                <div id="view-switcher" class="flex items-center bg-sidebar-light dark:bg-obsidian-surface p-0.5 rounded-lg border border-sandBorder dark:border-obsidian-border">
+                    <button onclick="setViewMode('grid')" id="btn-view-grid" title="عرض البطاقات" class="p-1.5 rounded-md transition-all">
+                        <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button onclick="setViewMode('list')" id="btn-view-list" title="عرض القائمة" class="p-1.5 rounded-md transition-all">
+                        <i data-lucide="list" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button onclick="setViewMode('kanban')" id="btn-view-kanban" title="لوحة الكانبان" class="p-1.5 rounded-md transition-all">
+                        <i data-lucide="kanban" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <!-- Theme Toggle -->
+                <button onclick="toggleDarkMode()" title="تبديل المظهر (نهاري / ليلي)" class="p-2 rounded-lg bg-white dark:bg-obsidian-surface border border-sandBorder dark:border-obsidian-border text-stoneText-secondary dark:text-bronze-dark hover:border-bronze-light/50 transition-all shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+                    <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                </button>
+
+                <!-- Primary Action Button -->
+                <button id="primary-action-btn" onclick="createNewTopic()" class="flex items-center gap-1.5 px-3.5 py-2 bg-slateInk dark:bg-bronze-dark hover:bg-slate-800 dark:hover:bg-[#e0c088] text-white dark:text-obsidian-bg font-semibold text-xs md:text-sm rounded-lg shadow-soft transition-all">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">موضوع جديد</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Content Container -->
+        <div id="workspace-scroll" class="flex-1 overflow-y-auto px-4 md:px-7 py-6">
+            <!-- Section Header -->
+            <div class="flex flex-wrap items-end justify-between gap-2 mb-6">
+                <div>
+                    <h2 id="view-title" class="text-xl md:text-2xl font-bold text-stoneText-primary dark:text-white tracking-tight">الرئيسية / كل الملفات</h2>
+                    <p id="view-subtitle" class="text-xs md:text-sm text-stoneText-secondary dark:text-[#9CA3AF] mt-1">جميع العظات والموضوعات المحفوظة في الاستوديو</p>
+                </div>
+                <div id="active-filter-badge" class="hidden items-center gap-2 px-3 py-1 rounded-full bg-bronze-light/10 dark:bg-bronze-dark/15 border border-bronze-light/30 text-bronze-light dark:text-bronze-dark text-xs font-semibold">
+                    <span id="active-filter-text"></span>
+                    <button onclick="clearFilters()" class="hover:text-rose-500 transition-colors" title="إزالة التصفية">
+                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Main Workspace Content (Grid / List / Kanban / Vault) -->
+            <div id="main-content"></div>
+        </div>
+    </main>
+
+    <!-- Fullscreen / Centered Topic Editor Modal -->
+    <div id="editor-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-2 md:p-5">
+        <div class="bg-alabaster dark:bg-obsidian-surface w-full max-w-6xl h-[94vh] rounded-2xl shadow-soft-lg border border-sandBorder dark:border-obsidian-border flex flex-col overflow-hidden">
+            <!-- Editor Top Bar -->
+            <div class="px-4 md:px-6 py-3 bg-white dark:bg-sidebar-dark border-b border-sandBorder dark:border-obsidian-border flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                    <button onclick="closeEditor()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-sandBorder dark:border-obsidian-border text-xs font-semibold text-stoneText-secondary dark:text-gray-300 hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        رجوع
+                    </button>
+                    <button onclick="toggleEditorDrawer()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-sandBorder dark:border-obsidian-border text-xs font-semibold text-bronze-light dark:text-bronze-dark hover:bg-bronze-light/10 transition-colors">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        بنك المقتطفات
+                    </button>
+                    <div class="hidden sm:flex items-center gap-3 text-[11px] text-stoneText-secondary dark:text-[#9CA3AF] pr-2 border-r border-sandBorder dark:border-obsidian-border">
+                        <span id="editor-est-time" class="font-semibold text-bronze-light dark:text-bronze-dark">المدة المتوقعة: 0 دقيقة</span>
+                        <span id="editor-word-count">0 كلمة</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button onclick="enterPresenterMode()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slateInk dark:bg-obsidian-bg text-white dark:text-bronze-dark border border-transparent dark:border-bronze-dark/40 text-xs font-semibold hover:opacity-90 transition-opacity">
+                        <i data-lucide="presentation" class="w-3.5 h-3.5"></i>
+                        وضع المنبر
+                    </button>
+                    <button onclick="copySummaryWhatsApp()" title="نسخ ملخص للواتساب" class="p-1.5 rounded-lg border border-sandBorder dark:border-obsidian-border text-stoneText-secondary dark:text-gray-300 hover:text-emerald-600 transition-colors">
+                        <i data-lucide="share-2" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="printSermon()" title="طباعة" class="p-1.5 rounded-lg border border-sandBorder dark:border-obsidian-border text-stoneText-secondary dark:text-gray-300 hover:text-stoneText-primary dark:hover:text-white transition-colors">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                    </button>
+                    <button id="btn-delete-topic" onclick="deleteCurrentTopic()" title="حذف الموضوع" class="p-1.5 rounded-lg border border-sandBorder dark:border-obsidian-border text-stoneText-secondary hover:text-rose-600 transition-colors">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="saveCurrentTopic()" class="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-bronze-light dark:bg-bronze-dark text-white dark:text-obsidian-bg text-xs font-bold hover:opacity-90 transition-opacity">
+                        <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                        حفظ
+                    </button>
+                </div>
+            </div>
+
+            <!-- Editor Body + Drawer Wrapper -->
+            <div class="flex-1 flex min-h-0 overflow-hidden">
+                <!-- Scrollable Editor Area -->
+                <div class="flex-1 overflow-y-auto p-4 md:p-6 space-y-5">
+                    <!-- Title Input -->
+                    <input id="edit-title" type="text" placeholder="عنوان العظة أو الموضوع..." class="w-full text-xl md:text-2xl font-extrabold bg-transparent border-b border-sandBorder dark:border-obsidian-border pb-3 outline-none focus:border-bronze-light dark:focus:border-bronze-dark text-stoneText-primary dark:text-white placeholder:text-stoneText-secondary/50">
+
+                    <!-- Metadata Row -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-stoneText-secondary dark:text-[#9CA3AF] mb-1">المجلد</label>
+                            <select id="edit-folder" class="w-full text-xs bg-white dark:bg-sidebar-dark border border-sandBorder dark:border-obsidian-border rounded-lg px-3 py-2 outline-none focus:border-bronze-light dark:focus:border-bronze-dark"></select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-stoneText-secondary dark:text-[#9CA3AF] mb-1">الحالة</label>
+                            <select id="edit-status" class="w-full text-xs bg-white dark:bg-sidebar-dark border border-sandBorder dark:border-obsidian-border rounded-lg px-3 py-2 outline-none focus:border-bronze-light dark:focus:border-bronze-dark">
+                                <option value="idea">فكرة</option>
+                                <option value="draft">جاري التحضير</option>
+                                <option value="ready">جاهز للإلقاء</option>
+                                <option value="delivered">تم إلقاؤه</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-stoneText-secondary dark:text-[#9CA3AF] mb-1">الوسوم (مفصولة بفاصلة)</label>
+                            <input id="edit-tags" type="text" placeholder="الإيمان, الأمل, القلق" class="w-full text-xs bg-white dark:bg-sidebar-dark border border-sandBorder dark:border-obsidian-border rounded-lg px-3 py-2 outline-none focus:border-bronze-light dark:focus:border-bronze-dark">
+                        </div>
+                    </div>
+
+                    <!-- Quick Templates -->
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                        <span class="text-stoneText-secondary dark:text-[#9CA3AF] font-semibold">قوالب جاهزة:</span>
+                        <button type="button" onclick="applyTemplate('full')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-sidebar-dark border border-sandBorder dark:border-obsidian-border hover:border-bronze-light text-stoneText-primary dark:text-gray-200 transition-colors">عظة كاملة</button>
+                        <button type="button" onclick="applyTemplate('reflection')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-sidebar-dark border border-sandBorder dark:border-obsidian-border hover:border-bronze-light text-stoneText-primary dark:text-gray-200 transition-colors">تأمل قصير</button>
+                        <button type="button" onclick="applyTemplate('bibleStudy')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-sidebar-dark border border-sandBorder dark:border-obsidian-border hover:border-bronze-light text-stoneText-primary dark:text-gray-200 transition-colors">دراسة كتابية</button>
+                    </div>
+
+                    <!-- Content Rich Text Editor with Sticky Toolbar -->
+                    <div class="border border-sandBorder dark:border-obsidian-border rounded-xl overflow-hidden bg-white dark:bg-obsidian-bg shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
+                        <!-- Sticky Professional Formatting Toolbar -->
+                        <div class="sticky top-0 z-10 bg-sidebar-light/95 dark:bg-sidebar-dark/95 backdrop-blur-sm border-b border-sandBorder dark:border-obsidian-border px-2.5 py-2 flex flex-wrap items-center gap-1">
+                            <!-- Undo / Redo -->
+                            <button type="button" onclick="execCmd('undo')" class="toolbar-btn text-stoneText-secondary dark:text-gray-300" title="تراجع (Undo)">
+                                <i data-lucide="undo-2" class="w-4 h-4"></i>
+                            </button>
+                            <button type="button" onclick="execCmd('redo')" class="toolbar-btn text-stoneText-secondary dark:text-gray-300" title="إعادة (Redo)">
+                                <i data-lucide="redo-2" class="w-4 h-4"></i>
+                            </button>
+
+                            <span class="w-px h-5 bg-sandBorder dark:bg-obsidian-border mx-1"></span>
+
+                            <!-- Arabic Font Family Picker -->
+                            <select id="toolbar-font" onchange="execCmd('fontName', this.value)" title="نوع الخط العربي" class="text-xs font-medium bg-white dark:bg-obsidian-surface border border-sandBorder dark:border-obsidian-border rounded-lg px-2 py-1.5 outline-none focus:border-bronze-light dark:focus:border-bronze-dark text-stoneText-primary dark:text-gray-200 cursor-pointer">
+                                <option value="IBM Plex Sans Arabic">IBM Plex Arabic</option>
+                                <option value="Cairo">Cairo</option>
+                                <option value="Tajawal">Tajawal</option>
+                                <option value="Amiri">Amiri (نسخ/آيات)</option>
+                                <option value="Noto Kufi Arabic">Noto Kufi</option>
+                            </select>
+
+                            <!-- Font Size / Heading Picker -->
+                            <select id="toolbar-size" onchange="applyEditorHeadingOrSize(this.value)" title="حجم الخط / العنوان" class="text-xs font-medium bg-white dark:bg-obsidian-surface border border-sandBorder dark:border-obsidian-border rounded-lg px-2 py-1.5 outline-none focus:border-bronze-light dark:focus:border-bronze-dark text-stoneText-primary dark:text-gray-200 cursor-pointer">
+                                <option value="size-2">صغير</option>
+                                <option value="p" selected>عادي</option>
+                                <option value="size-4">متوسط</option>
+                                <option value="size-5">كبير</option>
+                                <option value="h2">عنوان فرعي</option>
+                                <option value="h1">عنوان رئيسي</option>
+                            </select>
+
+                            <span class="w-px h-5 bg-sandBorder dark:bg-obsidian-border mx-1"></span>
+
+                            <!-- Text Styles: B / I / U / S -->
+                            <button type="button" onclick="execCmd('bold')" class="toolbar-btn font-bold text-sm text-stoneText-primary dark:text-gray-200" title="عريض (Bold)">B</button>
+                            <button type="button" onclick="execCmd('italic')" class="toolbar-btn italic font-serif text-sm text-stoneText-primary dark:text-gray-200" title="مائل (Italic)">I</button>
+                            <button type="button" onclick="execCmd('underline')" class="toolbar-btn underline text-sm text-stoneText-primary dark:text-gray-200" title="تحته خط (Underline)">U</button>
+                            <button type="button" onclick="execCmd('strikeThrough')" class="toolbar-btn line-through text-sm text-stoneText-primary dark:text-gray-200" title="يتوسطه خط (Strike)">S</button>
+
+                            <span class="w-px h-5 bg-sandBorder dark:bg-obsidian-border mx-1"></span>
+
+                            <!-- Text Color Picker -->
+                            <label class="toolbar-btn relative cursor-pointer text-stoneText-primary dark:text-gray-200" title="لون النص">
+                                <i data-lucide="baseline" class="w-4 h-4"></i>
+                                <input type="color" value="#B48A4E" onchange="execCmd('foreColor', this.value)" class="opacity-0 absolute inset-0 w-full h-full cursor-pointer">
+                            </label>
+
+                            <!-- Highlight Color Picker -->
+                            <label class="toolbar-btn relative cursor-pointer text-stoneText-primary dark:text-gray-200" title="تظليل النص (Highlight)">
+                                <i data-lucide="highlighter" class="w-4 h-4"></i>
+                                <input type="color" value="#FEF08A" onchange="execCmd('hiliteColor', this.value)" class="opacity-0 absolute inset-0 w-full h-full cursor-pointer">
+                            </label>
+
+                            <span class="w-px h-5 bg-sandBorder dark:bg-obsidian-border mx-1"></span>
+
+                            <!-- Text Alignment -->
+                            <button type="button" onclick="execCmd('justifyRight')" class="toolbar-btn text-stoneText-secondary dark:text-gray-300" title="محاذاة لليمين">
+                                <i data-lucide="align-right" class="w-4 h-4"></i>
+                            </button>
+                            <button type="button" onclick="execCmd('justifyCenter')" class="toolbar-btn text-stoneText-secondary dark:text-gray-300" title="توسيط">
+                                <i data-lucide="align-center" class="w-4 h-4"></i>
+                            </button>
+                            <button type="button" onclick="execCmd('justifyLeft')" class="toolbar-btn text-stoneText-secondary dark:text-gray-300" title="محاذاة لليسار">
+                                <i data-lucide="align-left" class="w-4 h-4"></i>
+                            </button>
+                            <button type="button" onclick="execCmd('justifyFull')" class="toolbar-btn text-stoneText-secondary dark:text-gray-300" title="ضبط النص">
+                                <i data-lucide="align-justify" class="w-4 h-4"></i>
+                            </button>
+
+                            <span class="w-px h-5 bg-sandBorder dark:bg-obsidian-border mx-1"></span>
+
+                            <!-- Lists & Blocks -->
+                            <button type="button" onclick="execCmd('insertUnorderedList')" class="toolbar-btn text-stoneText-secondary dark:text-gray-300" title="قائمة نقطية">
+                                <i data-lucide="list" class="w-4 h-4"></i>
+                            </button>
+                            <button type="button" onclick="execCmd('insertOrderedList')" class="toolbar-btn text-stoneText-secondary dark:text-gray-300" title="قائمة مرقمة">
+                                <i data-lucide="list-ordered" class="w-4 h-4"></i>
+                            </button>
+                            <button type="button" onclick="insertVerseBlockquote()" class="toolbar-btn text-bronze-light dark:text-bronze-dark" title="إدراج مربع اقتباس للآيات">
+                                <i data-lucide="quote" class="w-4 h-4"></i>
+                            </button>
+                            <button type="button" onclick="execCmd('insertHorizontalRule')" class="toolbar-btn text-stoneText-secondary dark:text-gray-300" title="فاصل أفقي">
+                                <i data-lucide="minus" class="w-4 h-4"></i>
+                            </button>
+
+                            <span class="w-px h-5 bg-sandBorder dark:bg-obsidian-border mx-1"></span>
+
+                            <!-- Link & Clear Formatting -->
+                            <button type="button" onclick="openLinkModal()" class="toolbar-btn text-stoneText-secondary dark:text-gray-300" title="إدراج رابط">
+                                <i data-lucide="link" class="w-4 h-4"></i>
+                            </button>
+                            <button type="button" onclick="execCmd('removeFormat')" class="toolbar-btn text-stoneText-secondary dark:text-gray-300" title="مسح التنسيق">
+                                <i data-lucide="remove-formatting" class="w-4 h-4"></i>
+                            </button>
+
+                            <span class="w-px h-5 bg-sandBorder dark:bg-obsidian-border mx-1"></span>
+
+                            <!-- Voice-to-Text (Dictation) Button -->
+                            <button type="button" id="voice-dictation-btn" onclick="toggleVoiceDictation()" class="inline-flex items-center gap-1.5 px-2.5 h-[30px] rounded-lg border border-sandBorder dark:border-obsidian-border bg-white dark:bg-obsidian-surface text-xs font-semibold text-stoneText-primary dark:text-gray-200 hover:border-bronze-light hover:text-bronze-light dark:hover:text-bronze-dark transition-all" title="الإملاء الصوتي (تحويل الكلام لنص)">
+                                <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                                <span id="voice-status-label" class="hidden sm:inline">إملاء صوتي</span>
+                            </button>
+                        </div>
+
+                        <!-- ContentEditable Rich Editor Surface -->
+                        <div id="edit-content" contenteditable="true" oninput="updateLiveStats()" data-placeholder="ابدأ كتابة العظة أو الموضوع هنا بهدوء وتركيز... يمكنك تحديد أي كلمة وتغيير الخط أو اللون أو إضافة مربع اقتباس للآيات." class="rich-editor font-reading w-full p-5 md:p-7 text-[16px] text-stoneText-primary dark:text-[#F4F4F5] bg-alabaster/30 dark:bg-obsidian-bg"></div>
+                    </div>
+
+                    <!-- Delivery History Log -->
+                    <div class="border-t border-sandBorder dark:border-obsidian-border pt-5">
+                        <h3 class="text-sm font-bold text-stoneText-primary dark:text-white flex items-center gap-2 mb-3">
+                            <i data-lucide="history" class="w-4 h-4 text-bronze-light dark:text-bronze-dark"></i>
+                            سجل الإلقاء
+                        </h3>
+                        <!-- Anti-Repeat Alert Banner -->
+                        <div id="anti-repeat-alert" class="hidden mb-3 px-3.5 py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700/60 text-amber-900 dark:text-amber-200 text-xs flex items-center gap-2">
+                            <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0"></i>
+                            <span id="anti-repeat-text"></span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 mb-3">
+                            <input id="hist-date" type="date" onchange="checkAntiRepeatLive()" class="text-xs bg-alabaster dark:bg-sidebar-dark border border-sandBorder dark:border-obsidian-border rounded-lg px-2.5 py-2 outline-none">
+                            <input id="hist-location" type="text" oninput="checkAntiRepeatLive()" placeholder="المكان / الاجتماع" class="text-xs bg-alabaster dark:bg-sidebar-dark border border-sandBorder dark:border-obsidian-border rounded-lg px-2.5 py-2 outline-none">
+                            <input id="hist-notes" type="text" placeholder="ملاحظة سريعة" class="text-xs bg-alabaster dark:bg-sidebar-dark border border-sandBorder dark:border-obsidian-border rounded-lg px-2.5 py-2 outline-none">
+                            <button onclick="addHistoryLog()" class="text-xs font-semibold bg-slateInk dark:bg-bronze-dark text-white dark:text-obsidian-bg rounded-lg px-3 py-2 hover:opacity-90 transition-opacity">
+                                + إضافة للسجل
+                            </button>
+                        </div>
+                        <div id="edit-history-list" class="space-y-2">
+                            <!-- Rendered dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Collapsible Illustrations & Smart Verse Lookup Drawer -->
+                <aside id="editor-drawer" class="hidden w-80 bg-sidebar-light dark:bg-sidebar-dark border-r border-sandBorder dark:border-obsidian-border flex flex-col shrink-0">
+                    <div class="p-3 border-b border-sandBorder dark:border-obsidian-border flex items-center justify-between">
+                        <div class="flex items-center gap-1 bg-white dark:bg-obsidian-surface p-0.5 rounded-lg border border-sandBorder dark:border-obsidian-border text-[11px] font-bold">
+                            <button id="drawer-tab-vault" onclick="switchDrawerTab('vault')" class="px-2.5 py-1 rounded-md bg-slateInk dark:bg-bronze-dark text-white dark:text-obsidian-bg transition-all">المقتطفات</button>
+                            <button id="drawer-tab-verses" onclick="switchDrawerTab('verses')" class="px-2.5 py-1 rounded-md text-stoneText-secondary dark:text-gray-300 transition-all">قاموس الآيات</button>
+                        </div>
+                        <button onclick="toggleEditorDrawer()" class="text-stoneText-secondary hover:text-stoneText-primary dark:hover:text-white">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <!-- Vault List -->
+                    <div id="drawer-vault-list" class="flex-1 overflow-y-auto p-3 space-y-2.5"></div>
+                    <!-- Smart Verse Lookup -->
+                    <div id="drawer-verses-panel" class="hidden flex-1 flex flex-col min-h-0">
+                        <div class="p-3 border-b border-sandBorder dark:border-obsidian-border space-y-2">
+                            <select id="verse-category-filter" onchange="renderSmartVerses()" class="w-full text-xs bg-white dark:bg-obsidian-surface border border-sandBorder dark:border-obsidian-border rounded-lg px-2.5 py-1.5 outline-none focus:border-bronze-light">
+                                <option value="all">كل الموضوعات</option>
+                                <option value="الإيمان">الإيمان والثقة</option>
+                                <option value="التعزية">التعزية والسلام</option>
+                                <option value="الشباب">الشباب والطموح</option>
+                                <option value="الأسرة">الأسرة والمحبة</option>
+                            </select>
+                        </div>
+                        <div id="drawer-verses-list" class="flex-1 overflow-y-auto p-3 space-y-2.5"></div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Insert Link -->
+    <div id="link-modal" class="fixed inset-0 z-[70] hidden bg-black/45 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <!-- Modal: Mobile App Export & Backup -->
+    <div id="mobile-export-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-obsidian-surface w-full max-w-lg rounded-2xl shadow-soft-lg border border-sandBorder dark:border-obsidian-border p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-sandBorder dark:border-obsidian-border pb-3">
+                <h3 class="text-base font-bold flex items-center gap-2">
+                    <i data-lucide="smartphone" class="w-5 h-5 text-bronze-light dark:text-bronze-dark"></i>
+                    تثبيت كتطبيق للموبايل ونقل البيانات
+                </h3>
+                <button onclick="closeMobileExportModal()" class="text-stoneText-secondary hover:text-stoneText-primary dark:hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Direct PWA Install Button (when supported) -->
+            <div id="pwa-install-banner" class="hidden bg-bronze-light/10 dark:bg-bronze-dark/15 border border-bronze-light/30 rounded-xl p-3.5 flex items-center justify-between gap-3">
+                <div>
+                    <p class="text-xs font-bold text-stoneText-primary dark:text-white">جاهز للتثبيت المباشر!</p>
+                    <p class="text-[11px] text-stoneText-secondary dark:text-gray-300">يمكنك تثبيت تطبيق دَفْتَر (Daftar) مباشرة على جهازك الآن.</p>
+                </div>
+                <button onclick="triggerPwaInstall()" class="px-3.5 py-2 rounded-lg bg-slateInk dark:bg-bronze-dark text-white dark:text-obsidian-bg text-xs font-bold shrink-0">
+                    تثبيت الآن
+                </button>
+            </div>
+
+            <!-- Backup & Restore Section -->
+            <div class="bg-alabaster dark:bg-sidebar-dark rounded-xl p-4 border border-sandBorder dark:border-obsidian-border space-y-3">
+                <div class="flex items-center gap-2 text-xs font-bold text-stoneText-primary dark:text-white">
+                    <i data-lucide="database" class="w-4 h-4 text-bronze-light dark:text-bronze-dark"></i>
+                    النسخ الاحتياطي ونقل البيانات (Backup & Restore)
+                </div>
+                <p class="text-[11px] text-stoneText-secondary dark:text-gray-400 leading-relaxed">
+                    احتفظ بنسخة من جميع عظاتك ومجلداتك وبنك المقتطفات في ملف واحد على جهازك، لتتمكن من استعادتها بسهولة إذا غيّرت الموبايل أو فتحت التطبيق من جهاز آخر.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button onclick="exportBackupJSON()" class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-slateInk dark:bg-bronze-dark text-white dark:text-obsidian-bg text-xs font-bold hover:opacity-90 transition-opacity">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        تحميل نسخة احتياطية
+                    </button>
+                    <label class="cursor-pointer flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-white dark:bg-obsidian-surface border border-sandBorder dark:border-obsidian-border text-stoneText-primary dark:text-gray-200 text-xs font-bold hover:border-bronze-light dark:hover:border-bronze-dark transition-colors">
+                        <i data-lucide="upload" class="w-4 h-4 text-bronze-light dark:text-bronze-dark"></i>
+                        استعادة من ملف
+                        <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden">
+                    </label>
+                </div>
+
+                <!-- Cloud Share & Quick Links (WhatsApp / Google Drive / OneDrive) -->
+                <div class="pt-3 border-t border-sandBorder/70 dark:border-obsidian-border space-y-2">
+                    <p class="text-[11px] font-bold text-stoneText-primary dark:text-white flex items-center gap-1.5">
+                        <i data-lucide="cloud-upload" class="w-3.5 h-3.5 text-bronze-light dark:text-bronze-dark"></i>
+                        حفظ مجاني في السحابة أو إرسال لنفسك:
+                    </p>
+                    <button onclick="shareBackupFile()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors">
+                        <i data-lucide="share-2" class="w-4 h-4"></i>
+                        إرسال الباك أب مباشرة (واتساب / Drive / OneDrive)
+                    </button>
+                    <div class="grid grid-cols-2 gap-2">
+                        <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-white dark:bg-obsidian-surface border border-sandBorder dark:border-obsidian-border text-[11px] font-semibold text-stoneText-primary dark:text-gray-200 hover:border-bronze-light transition-colors">
+                            <i data-lucide="hard-drive" class="w-3.5 h-3.5 text-blue-500"></i>
+                            فتح Google Drive
+                        </a>
+                        <a href="https://onedrive.live.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-white dark:bg-obsidian-surface border border-sandBorder dark:border-obsidian-border text-[11px] font-semibold text-stoneText-primary dark:text-gray-200 hover:border-bronze-light transition-colors">
+                            <i data-lucide="cloud" class="w-3.5 h-3.5 text-sky-500"></i>
+                            فتح OneDrive
+                        </a>
+                    </div>
+                    <p class="text-[10px] text-stoneText-secondary dark:text-gray-400">
+                        💡 <b>لرفع الموقع أونلاين مجاناً:</b> سمِّ الملف <code>index.html</code> واسحبه داخل موقع <a href="https://app.netlify.com/drop" target="_blank" rel="noopener noreferrer" class="text-bronze-light dark:text-bronze-dark underline font-bold">Netlify Drop</a> لتحصل على رابط خاص بك فوراً.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Mobile Install Instructions -->
+            <div class="space-y-2 text-[11px] text-stoneText-secondary dark:text-gray-400">
+                <p class="font-bold text-stoneText-primary dark:text-white">طريقة التثبيت على شاشة الموبايل:</p>
+                <p><b>• آيفون (Safari):</b> اضغط زر المشاركة ثم اختر <b>«إضافة إلى الشاشة الرئيسية»</b>.</p>
+                <p><b>• أندرويد (Chrome):</b> اضغط القائمة (⋮) ثم اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fullscreen Presenter / Pulpit Mode -->
+    <div id="presenter-mode" class="fixed inset-0 z-[100] hidden bg-[#0C0E12] text-[#EFECE6] flex flex-col">
+        <!-- Presenter Top Bar -->
+        <div class="px-4 md:px-8 py-3.5 bg-black/50 border-b border-[#222630] flex flex-wrap items-center justify-between gap-4 shrink-0">
+            <div class="flex items-center gap-3">
+                <button onclick="exitPresenterMode()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1A1E26] hover:bg-[#252B36] text-xs font-semibold text-gray-200 border border-[#2A303D] transition-colors">
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    خروج
+                </button>
+                <h2 id="presenter-title" class="font-bold text-sm md:text-base text-bronze-dark truncate max-w-xs md:max-w-md"></h2>
+            </div>
+
+            <!-- Countdown Timer -->
+            <div class="flex items-center gap-3 bg-[#15181E] border border-[#262B36] px-4 py-1 rounded-xl">
+                <span id="timer-display" class="font-mono text-xl font-bold tracking-wider text-emerald-400">20:00</span>
+                <div class="flex items-center gap-1 border-r border-[#262B36] pr-2">
+                    <button onclick="toggleTimer()" id="timer-toggle-btn" class="p-1.5 rounded-lg hover:bg-[#252B36] text-gray-200" title="تشغيل / إيقاف">
+                        <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button onclick="resetTimer()" class="p-1.5 rounded-lg hover:bg-[#252B36] text-gray-400" title="إعادة ضبط">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Font Size & Auto-Scroll Controls -->
+            <div class="flex items-center gap-2">
+                <button onclick="toggleAutoScroll()" id="autoscroll-btn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1A1E26] border border-[#2A303D] text-xs text-gray-300 hover:text-white transition-colors">
+                    <i data-lucide="arrow-down-circle" class="w-3.5 h-3.5"></i>
+                    تمرير تلقائي
+                </button>
+                <button onclick="adjustPresenterFont(-2)" class="px-2.5 py-1.5 rounded-lg bg-[#1A1E26] border border-[#2A303D] hover:bg-[#252B36] text-xs font-bold">A-</button>
+                <button onclick="adjustPresenterFont(2)" class="px-2.5 py-1.5 rounded-lg bg-[#1A1E26] border border-[#2A303D] hover:bg-[#252B36] text-xs font-bold">A+</button>
+            </div>
+        </div>
+
+        <!-- Presenter Reading Area -->
+        <div id="presenter-scroll-container" class="flex-1 overflow-y-auto px-6 md:px-20 lg:px-40 py-12">
+            <div id="presenter-content" class="presenter-rich font-reading leading-[2] font-normal max-w-3xl mx-auto text-[#ECE8DF]" style="font-size: 26px;"></div>
+        </div>
+    </div>
+
+    <!-- Hidden Print Area -->
+    <div id="print-area" class="hidden"></div>
+
+    <script>
+        // --- Default Seed Data ---
+        const DEFAULT_DATA = {
+            folders: [
+                { id: 'f-holidays', name: 'عظات الأعياد', parentId: null },
+                { id: 'f-bible', name: 'دراسات كتابية', parentId: null },
+                { id: 'f-john', name: 'إنجيل يوحنا', parentId: 'f-bible' },
+                { id: 'f-youth', name: 'موضوعات شباب', parentId: null },
+                { id: 'f-reflections', name: 'تأملات قصيرة', parentId: null },
+                { id: 'f-archive', name: 'الأرشيف', parentId: null },
+            ],
+            topics: [
+                {
+                    id: 't-1',
+                    title: 'السلام وسط العاصفة: كيف نتغلب على القلق؟',
+                    folderId: 'f-youth',
+                    status: 'ready',
+                    tags: ['الإيمان', 'القلق', 'الأمل'],
+                    updatedAt: '2026-12-26',
+                    content: `<h2>مقدمة شيقة</h2>
+<p>هل مررت يوماً بلحظة شعرت فيها أن الأمواج تتلاطم حولك ولا يوجد مرساة؟ القلق ليس مجرد شعور عابر، بل هو <span style="background-color: rgba(212, 175, 114, 0.28); padding: 0 4px; border-radius: 4px;">التحدي الأكبر</span> الذي يواجه جيلنا اليوم.</p>
+<h2>القراءة الأساسية</h2>
+<blockquote>«وَقَامَ وَانْتَهَرَ الرِّيحَ وَقَالَ لِلْبَحْرِ: اسْكُتْ! ابْكَمْ! فَسَكَنَتِ الرِّيحُ وَصَارَ هُدُوءٌ عَظِيمٌ.»<br><small style="color: #B48A4E;">— إنجيل مرقس 4: 39</small></blockquote>
+<h2>النقاط الرئيسية</h2>
+<ol>
+<li>وجود المسيح في السفينة لا يمنع العاصفة، لكنه <b>يمنع الغرق</b>.</li>
+<li>الفرق بين أن تنظر إلى ارتفاع الموج، وبين أن تنظر إلى قوة مَن معك.</li>
+<li>السلام الحقيقي يبدأ <font color="#B48A4E">بتسليم القيادة</font>، لا بالتحكم في الظروف.</li>
+</ol>
+<hr>
+<h2>تطبيق عملي</h2>
+<p>في كل صباح هذا الأسبوع، اكتب أكبر 3 أشياء تقلقك، وضعها في صلاة بسيطة وسلمها لله بثقة.</p>
+<h2>صلاة ختامية</h2>
+<p><i>يا رب، امنحنا سلامك الذي يفوق كل عقل، وعلّمنا أن نستريح في حضورك مهما اشتدت الرياح.</i></p>`,
+                    history: [
+                        { date: '2026-12-10', location: 'اجتماع الشباب العام', notes: 'تفاعل ممتاز مع قصة السفينة' }
+                    ]
+                },
+                {
+                    id: 't-2',
+                    title: 'أنا هو نور العالم: دراسة في يوحنا 8',
+                    folderId: 'f-john',
+                    status: 'draft',
+                    tags: ['الإيمان', 'إنجيل_يوحنا'],
+                    updatedAt: '2026-12-25',
+                    content: `<h2>خلفية تاريخية</h2>
+<p>قيلت هذه العبارة في ختام عيد المظال، حيث كانت تُضاء المنارات الضخمة في الهيكل لتذكير الشعب بعمود النار في البرية.</p>
+<blockquote>«أَنَا هُوَ نُورُ الْعَالَمِ. مَنْ يَتْبَعْنِي فَلاَ يَمْشِي فِي الظُّلْمَةِ بَلْ يَكُونُ لَهُ نُورُ الْحَيَاةِ.»<br><small style="color: #B48A4E;">— يوحنا 8: 12</small></blockquote>
+<h2>محاور الدراسة</h2>
+<ul>
+<li>الظلمة الروحية وتأثيرها على وضوح الرؤية.</li>
+<li>ماذا يعني أن <b>«يتبعني»</b> الإنسان فلا يمشي في الظلمة؟</li>
+<li>كيف نعكس هذا النور في محيط عملنا وعائلاتنا؟</li>
+</ul>`,
+                    history: []
+                },
+                {
+                    id: 't-3',
+                    title: 'فرح الميلاد الحقيقي وبساطة المذود',
+                    folderId: 'f-holidays',
+                    status: 'delivered',
+                    tags: ['الأمل', 'الفرح'],
+                    updatedAt: '2026-12-20',
+                    content: `<h2>مقدمة</h2>
+<p>الناس تبحث عن الفرح في الصخب والزينة، لكن الله اختار أن يُولد في هدوء وبساطة المذود.</p>
+<h2>النقاط الرئيسية</h2>
+<ol>
+<li>التواضع الإلهي كمدخل للسلام.</li>
+<li>كيف نفتح قلوبنا كمذود بسيط لاستقبال الفرح الحقيقي؟</li>
+<li>العطاء هو الوجه الآخر لفرح الميلاد.</li>
+</ol>`,
+                    history: [
+                        { date: '2026-12-24', location: 'عشية عيد الميلاد', notes: 'كلمة مختصرة ومؤثرة (15 دقيقة)' }
+                    ]
+                },
+                {
+                    id: 't-4',
+                    title: 'الخدمة الصامتة: القوة في الخفاء',
+                    folderId: 'f-reflections',
+                    status: 'idea',
+                    tags: ['الخدمة', 'الإيمان'],
+                    updatedAt: '2026-12-28',
+                    content: `<p>فكرة تأمل قصير عن قيمة الأعمال التي لا يراها أحد سوى الله. كيف نخدم بدون انتظار تصفيق أو تقدير بشري؟</p>`,
+                    history: []
+                }
+            ],
+            vault: [
+                {
+                    id: 'v-1',
+                    type: 'story',
+                    title: 'النسر والعاصفة',
+                    content: 'عندما تقترب العاصفة، تختبئ كل الطيور، إلا النسر؛ فهو يحلّق عالياً ويستخدم تيارات الرياح القوية لترتفع به إلى ما فوق السحاب. هكذا الإيمان لا يهرب من العاصفة بل يعلو فوقها.',
+                    tags: ['الأمل', 'القلق']
+                },
+                {
+                    id: 'v-2',
+                    type: 'quote',
+                    title: 'القلق والغد',
+                    content: 'القلق لا يزيل ألم الغد، لكنه يسرق قوة اليوم وفرحه.',
+                    tags: ['القلق']
+                },
+                {
+                    id: 'v-3',
+                    type: 'verse',
+                    title: 'آية السلام',
+                    content: '«سَلاَماً أَتْرُكُ لَكُمْ. سَلاَمِي أُعْطِيكُمْ. لَيْسَ كَمَا يُعْطِي الْعَالَمُ أُعْطِيكُمْ أَنَا. لاَ تَضْطَرِبْ قُلُوبُكُمْ وَلاَ تَرْهَبْ.» (يوحنا 14: 27)',
+                    tags: ['الإيمان', 'القلق']
+                },
+                {
+                    id: 'v-4',
+                    type: 'story',
+                    title: 'بصمات الأقدام على الرمل',
+                    content: 'سأل الرجل: يا رب لماذا في أصعب أيام حياتي لم أرَ سوى آثار أقدام واحدة على الرمل؟ فأجابه: لأنني في تلك الأيام كنت أحملك بين ذراعي.',
+                    tags: ['الإيمان', 'الأمل']
+                }
+            ]
+        };
+
+        // --- App State ---
+        let state = JSON.parse(localStorage.getItem('sermonStudioData')) || DEFAULT_DATA;
+        let currentSection = 'all'; // 'all', 'vault', or folderId
+        let activeTagFilter = null;
+        let searchQuery = '';
+        let viewMode = 'grid'; // 'grid', 'list', 'kanban'
+        let expandedFolders = new Set(['f-bible']);
+        let editingTopicId = null;
+        let presenterFontSize = 26;
+        let timerSeconds = 1200;
+        let timerInterval = null;
+        let isTimerRunning = false;
+        let autoScrollInterval = null;
+        let isAutoScrolling = false;
+        let speechRecognition = null;
+        let isVoiceRecording = false;
+        let outlineCards = [];
+        let currentOutlineIndex = 0;
+        let isOutlineMode = false;
+
+        // --- Smart Verse Lookup Database ---
+        const SMART_VERSES = [
+            { cat: 'الإيمان', ref: 'عبرانيين 11: 1', text: 'وَأَمَّا الإِيمَانُ فَهُوَ الثِّقَةُ بِمَا يُرْجَى وَالإِيقَانُ بِأُمُورٍ لاَ تُرَى.' },
+            { cat: 'الإيمان', ref: 'فيلبي 4: 13', text: 'أَسْتَطِيعُ كُلَّ شَيْءٍ فِي الْمَسِيحِ الَّذِي يُقَوِّينِي.' },
+            { cat: 'الإيمان', ref: 'أمثال 3: 5', text: 'تَوَكَّلْ عَلَى الرَّبِّ بِكُلِّ قَلْبِكَ، وَعَلَى فَهْمِكَ لاَ تَعْتَمِدْ.' },
+            { cat: 'التعزية', ref: 'يوحنا 14: 27', text: 'سَلاَماً أَتْرُكُ لَكُمْ. سَلاَمِي أُعْطِيكُمْ. لاَ تَضْطَرِبْ قُلُوبُكُمْ وَلاَ تَرْهَبْ.' },
+            { cat: 'التعزية', ref: 'مزمور 23: 4', text: 'أَيْضاً إِذَا سِرْتُ فِي وَادِي ظِلِّ الْمَوْتِ لاَ أَخَافُ شَرّاً، لأَنَّكَ أَنْتَ مَعِي.' },
+            { cat: 'التعزية', ref: 'متى 11: 28', text: 'تَعَالَوْا إِلَيَّ يَا جَمِيعَ الْمُتْعَبِينَ وَالثَّقِيلِي الأَحْمَالِ، وَأَنَا أُرِيحُكُمْ.' },
+            { cat: 'الشباب', ref: '1 تيموثاوس 4: 12', text: 'لاَ يَسْتَهِنْ أَحَدٌ بِحَدَاثَتِكَ، بَلْ كُنْ قُدْوَةً لِلْمُؤْمِنِينَ.' },
+            { cat: 'الشباب', ref: 'جامعة 12: 1', text: 'فَاذْكُرْ خَالِقَكَ فِي أَيَّامِ شَبَابِكَ.' },
+            { cat: 'الأسرة', ref: '1 كورنثوس 13: 4', text: 'الْمَحَبَّةُ تَتَأَنَّى وَتَرْفُقُ. الْمَحَبَّةُ لاَ تَحْسِدُ.' },
+            { cat: 'الأسرة', ref: 'يشوع 24: 15', text: 'وَأَمَّا أَنَا وَبَيْتِي فَنَعْبُدُ الرَّبَّ.' }
+        ];
+
+        function resetDemoData() {
+            state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            saveState();
+            currentSection = 'all';
+            activeTagFilter = null;
+            searchQuery = '';
+            document.getElementById('search-input').value = '';
+            renderAll();
+            showToast('تمت استعادة البيانات التجريبية بنجاح');
+        }
+
+        // --- Helper Functions ---
+        function stripHtml(html) {
+            if (!html) return '';
+            const tmp = document.createElement('div');
+            tmp.innerHTML = html;
+            return (tmp.textContent || tmp.innerText || '').trim();
+        }
+
+        function calculateReadingTime(htmlOrText) {
+            const plain = stripHtml(htmlOrText);
+            if (!plain) return { words: 0, minutes: 0 };
+            const words = plain.split(/\s+/).filter(Boolean).length;
+            const minutes = Math.max(1, Math.ceil(words / 110)); // ~110 spoken Arabic words/min
+            return { words, minutes };
+        }
+
+        function getFolderName(folderId) {
+            const f = state.folders.find(x => x.id === folderId);
+            return f ? f.name : 'بدون مجلد';
+        }
+
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bg = type === 'success'
+                ? 'bg-slateInk dark:bg-obsidian-surface text-white border-bronze-light dark:border-bronze-dark'
+                : 'bg-rose-700 text-white border-rose-400';
+            toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border-r-2 shadow-soft-lg text-xs font-semibold flex items-center gap-2 transition-all duration-300 ${bg}`;
+            toast.innerHTML = `<i data-lucide="${type === 'success' ? 'check-circle' : 'alert-circle'}" class="w-4 h-4 text-bronze-dark"></i><span>${msg}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        // --- Dark Mode & Sidebar ---
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+
+        function toggleSidebar() {
+            const sb = document.getElementById('sidebar');
+            const ov = document.getElementById('sidebar-overlay');
+            sb.classList.toggle('translate-x-full');
+            ov.classList.toggle('hidden');
+        }
+
+        // --- Rendering Sidebar ---
+        function renderSidebar() {
+            document.getElementById('count-all').textContent = state.topics.length;
+            document.getElementById('count-vault').textContent = state.vault.length;
+
+            // Highlight active nav item
+            const activeCls = 'bg-white dark:bg-obsidian-surface text-stoneText-primary dark:text-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] border border-sandBorder/80 dark:border-obsidian-border';
+            const inactiveCls = 'text-stoneText-secondary dark:text-[#9CA3AF] hover:bg-black/5 dark:hover:bg-white/5 border border-transparent';
+
+            document.getElementById('nav-all').className = `nav-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-semibold transition-all ${currentSection === 'all' && !activeTagFilter ? activeCls : inactiveCls}`;
+            document.getElementById('nav-vault').className = `nav-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-semibold transition-all ${currentSection === 'vault' ? activeCls : inactiveCls}`;
+
+            // Render Folder Tree
+            const treeContainer = document.getElementById('folders-tree');
+            treeContainer.innerHTML = '';
+            const rootFolders = state.folders.filter(f => !f.parentId);
+
+            rootFolders.forEach(folder => {
+                const children = state.folders.filter(f => f.parentId === folder.id);
+                const isExpanded = expandedFolders.has(folder.id);
+                const isActive = currentSection === folder.id;
+                const count = state.topics.filter(t => t.folderId === folder.id || children.some(c => c.id === t.folderId)).length;
+
+                const wrapper = document.createElement('div');
+                wrapper.innerHTML = `
+                    <div class="flex items-center group rounded-lg px-2 py-1.5 transition-all ${isActive ? activeCls : inactiveCls}">
+                        ${children.length > 0 ? `
+                            <button onclick="toggleFolderExpand('${folder.id}')" class="p-0.5 text-stoneText-secondary/70 hover:text-stoneText-primary dark:hover:text-white">
+                                <i data-lucide="${isExpanded ? 'chevron-down' : 'chevron-left'}" class="w-3.5 h-3.5"></i>
+                            </button>
+                        ` : `<span class="w-4"></span>`}
+                        <button onclick="selectSection('${folder.id}')" class="flex-1 flex items-center justify-between text-right text-[13px] font-medium py-0.5 pr-1">
+                            <span class="flex items-center gap-2 truncate">
+                                <i data-lucide="folder" class="w-3.5 h-3.5 ${isActive ? 'text-bronze-light dark:text-bronze-dark' : 'text-stoneText-secondary/70 dark:text-gray-500'}"></i>
+                                ${folder.name}
+                            </span>
+                            <span class="text-[11px] text-stoneText-secondary/70 dark:text-gray-500">${count}</span>
+                        </button>
+                    </div>
+                `;
+
+                if (children.length > 0 && isExpanded) {
+                    const childBox = document.createElement('div');
+                    childBox.className = 'pr-6 mt-0.5 space-y-0.5 border-r border-sandBorder dark:border-obsidian-border mr-3';
+                    children.forEach(child => {
+                        const childActive = currentSection === child.id;
+                        const childCount = state.topics.filter(t => t.folderId === child.id).length;
+                        childBox.innerHTML += `
+                            <button onclick="selectSection('${child.id}')" class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${childActive ? 'text-bronze-light dark:text-bronze-dark font-bold bg-black/[0.03] dark:bg-white/[0.04]' : 'text-stoneText-secondary dark:text-gray-400 hover:text-stoneText-primary dark:hover:text-white'}">
+                                <span class="flex items-center gap-2 truncate">
+                                    <i data-lucide="folder-open" class="w-3 h-3"></i>
+                                    ${child.name}
+                                </span>
+                                <span class="text-[10px]">${childCount}</span>
+                            </button>
+                        `;
+                    });
+                    wrapper.appendChild(childBox);
+                }
+
+                treeContainer.appendChild(wrapper);
+            });
+
+            // Render Tags
+            const tagSet = new Set();
+            state.topics.forEach(t => t.tags.forEach(tag => tagSet.add(tag)));
+            state.vault.forEach(v => v.tags.forEach(tag => tagSet.add(tag)));
+            const tagsContainer = document.getElementById('sidebar-tags');
+            tagsContainer.innerHTML = Array.from(tagSet).map(tag => `
+                <button onclick="filterByTag('${tag}')" class="text-[11px] px-2.5 py-1 rounded-full transition-all border ${activeTagFilter === tag ? 'bg-slateInk dark:bg-bronze-dark text-white dark:text-obsidian-bg border-transparent font-semibold' : 'bg-white/70 dark:bg-obsidian-surface text-stoneText-secondary dark:text-gray-300 border-sandBorder dark:border-obsidian-border hover:border-bronze-light/50'}">
+                    #${tag}
+                </button>
+            `).join('');
+        }
+
+        function toggleFolderExpand(id) {
+            if (expandedFolders.has(id)) expandedFolders.delete(id);
+            else expandedFolders.add(id);
+            renderSidebar();
+            lucide.createIcons();
+        }
+
+        function selectSection(section) {
+            currentSection = section;
+            activeTagFilter = null;
+            if (window.innerWidth < 768) {
+                document.getElementById('sidebar').classList.add('translate-x-full');
+                document.getElementById('sidebar-overlay').classList.add('hidden');
+            }
+            renderAll();
+        }
+
+        function filterByTag(tag) {
+            activeTagFilter = activeTagFilter === tag ? null : tag;
+            if (currentSection === 'vault') currentSection = 'all';
+            renderAll();
+        }
+
+        function clearFilters() {
+            activeTagFilter = null;
+            searchQuery = '';
+            document.getElementById('search-input').value = '';
+            renderAll();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val.trim().toLowerCase();
+            renderMainContent();
+            lucide.createIcons();
+        }
+
+        function setViewMode(mode) {
+            viewMode = mode;
+            ['grid', 'list', 'kanban'].forEach(m => {
+                const btn = document.getElementById(`btn-view-${m}`);
+                if (m === mode) {
+                    btn.className = 'p-1.5 rounded-md transition-all bg-white dark:bg-sidebar-dark text-stoneText-primary dark:text-bronze-dark shadow-[0_1px_2px_rgba(0,0,0,0.06)]';
+                } else {
+                    btn.className = 'p-1.5 rounded-md transition-all text-stoneText-secondary dark:text-gray-400 hover:text-stoneText-primary dark:hover:text-white';
+                }
+            });
+            renderMainContent();
+            lucide.createIcons();
+        }
+
+        // --- Filtering Data ---
+        function getFilteredTopics() {
+            return state.topics.filter(t => {
+                // Folder filter
+                if (currentSection !== 'all' && currentSection !== 'vault') {
+                    const childIds = state.folders.filter(f => f.parentId === currentSection).map(f => f.id);
+                    if (t.folderId !== currentSection && !childIds.includes(t.folderId)) return false;
+                }
+                // Tag filter
+                if (activeTagFilter && !t.tags.includes(activeTagFilter)) return false;
+                // Search filter
+                if (searchQuery) {
+                    const haystack = `${t.title} ${t.content} ${t.tags.join(' ')} ${getFolderName(t.folderId)}`.toLowerCase();
+                    if (!haystack.includes(searchQuery)) return false;
+                }
+                return true;
+            });
+        }
+
+        function getFilteredVault() {
+            return state.vault.filter(v => {
+                if (searchQuery) {
+                    const haystack = `${v.title} ${v.content} ${v.tags.join(' ')}`.toLowerCase();
+                    if (!haystack.includes(searchQuery)) return false;
+                }
+                return true;
+            });
+        }
+
+        // --- Render Main Workspace ---
+        function renderAll() {
+            renderSidebar();
+            renderHeaderMeta();
+            renderMainContent();
+            lucide.createIcons();
+        }
+
+        function renderHeaderMeta() {
+            const titleEl = document.getElementById('view-title');
+            const subEl = document.getElementById('view-subtitle');
+            const primaryBtn = document.getElementById('primary-action-btn');
+            const viewSwitcher = document.getElementById('view-switcher');
+            const filterBadge = document.getElementById('active-filter-badge');
+
+            if (currentSection === 'vault') {
+                titleEl.textContent = 'بنك القصص والمقتطفات';
+                subEl.textContent = 'احفظ القصص والتشبيهات والآيات لإعادة استخدامها في أي عظة';
+                viewSwitcher.classList.add('hidden');
+                primaryBtn.onclick = openVaultModal;
+                primaryBtn.innerHTML = `<i data-lucide="plus" class="w-4 h-4"></i><span class="hidden sm:inline">إضافة مقتطف</span>`;
+            } else {
+                viewSwitcher.classList.remove('hidden');
+                primaryBtn.onclick = createNewTopic;
+                primaryBtn.innerHTML = `<i data-lucide="plus" class="w-4 h-4"></i><span class="hidden sm:inline">موضوع جديد</span>`;
+                if (currentSection === 'all') {
+                    titleEl.textContent = 'الرئيسية / كل الملفات';
+                    subEl.textContent = 'جميع العظات والموضوعات المحفوظة في الاستوديو';
+                } else {
+                    titleEl.textContent = `مجلد: ${getFolderName(currentSection)}`;
+                    subEl.textContent = 'الموضوعات والعظات داخل هذا المجلد';
+                }
+            }
+
+            if (activeTagFilter) {
+                filterBadge.classList.remove('hidden');
+                filterBadge.classList.add('flex');
+                document.getElementById('active-filter-text').textContent = `تصفية حسب الوسم: #${activeTagFilter}`;
+            } else {
+                filterBadge.classList.add('hidden');
+                filterBadge.classList.remove('flex');
+            }
+        }
+
+        function renderMainContent() {
+            const container = document.getElementById('main-content');
+            if (currentSection === 'vault') {
+                const items = getFilteredVault();
+                if (items.length === 0) {
+                    container.innerHTML = emptyState('لا توجد مقتطفات مطابقة', 'أضف أول قصة أو مقولة في بنك المقتطفات.');
+                    return;
+                }
+                const typeLabels = { story: 'قصة / تشبيه', quote: 'مقولة', verse: 'آية وشاهد' };
+                container.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        ${items.map(v => `
+                            <div class="bg-white dark:bg-obsidian-surface rounded-xl p-5 border border-sandBorder dark:border-obsidian-border shadow-soft hover:border-bronze-light/50 dark:hover:border-bronze-dark/40 transition-all flex flex-col justify-between gap-3">
+                                <div>
+                                    <div class="flex items-center justify-between mb-2.5">
+                                        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-bronze-light/10 dark:bg-bronze-dark/15 text-bronze-light dark:text-bronze-dark">${typeLabels[v.type] || 'مقتطف'}</span>
+                                        <button onclick="deleteVaultItem('${v.id}')" class="text-stoneText-secondary/50 hover:text-rose-500 transition-colors" title="حذف"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                                    </div>
+                                    <h3 class="font-bold text-[15px] text-stoneText-primary dark:text-white mb-2">${v.title}</h3>
+                                    <p class="font-reading text-sm text-stoneText-secondary dark:text-[#9CA3AF] leading-relaxed">${v.content}</p>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5 pt-3 border-t border-sandBorder/60 dark:border-obsidian-border">
+                                    ${v.tags.map(t => `<span class="text-[11px] text-stoneText-secondary dark:text-gray-400 bg-alabaster dark:bg-sidebar-dark px-2 py-0.5 rounded-full">#${t}</span>`).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                return;
+            }
+
+            const topics = getFilteredTopics();
+            if (topics.length === 0) {
+                container.innerHTML = emptyState('لا توجد موضوعات هنا بعد', 'اضغط على زر "موضوع جديد" لبدء تحضير عظتك القادمة.');
+                return;
+            }
+
+            if (viewMode === 'grid') {
+                container.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        ${topics.map(t => {
+                            const stats = calculateReadingTime(t.content);
+                            const st = STATUS_META[t.status] || STATUS_META.draft;
+                            return `
+                                <div onclick="openEditor('${t.id}')" class="cursor-pointer bg-white dark:bg-obsidian-surface rounded-xl p-5 border border-sandBorder dark:border-obsidian-border shadow-soft hover:shadow-soft-lg hover:border-bronze-light/50 dark:hover:border-bronze-dark/40 transition-all flex flex-col justify-between gap-4 group">
+                                    <div>
+                                        <div class="flex items-center justify-between gap-2 mb-3">
+                                            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${st.color}">
+                                                <span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>
+                                                ${st.label}
+                                            </span>
+                                            <span class="text-[11px] text-stoneText-secondary dark:text-[#9CA3AF] flex items-center gap-1"><i data-lucide="folder" class="w-3 h-3"></i>${getFolderName(t.folderId)}</span>
+                                        </div>
+                                        <h3 class="font-bold text-[16px] text-stoneText-primary dark:text-white group-hover:text-bronze-light dark:group-hover:text-bronze-dark transition-colors mb-2 line-clamp-2 leading-snug">${t.title}</h3>
+                                        <p class="font-reading text-[13px] text-stoneText-secondary dark:text-[#9CA3AF] line-clamp-3 leading-relaxed">${stripHtml(t.content)}</p>
+                                    </div>
+                                    <div class="flex items-center justify-between pt-3 border-t border-sandBorder/60 dark:border-obsidian-border text-[11px] text-stoneText-secondary dark:text-[#9CA3AF]">
+                                        <span class="flex items-center gap-1 font-semibold text-bronze-light dark:text-bronze-dark"><i data-lucide="clock" class="w-3 h-3"></i>~ ${stats.minutes} د</span>
+                                        <span>${t.updatedAt}</span>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            } else if (viewMode === 'list') {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-obsidian-surface rounded-xl border border-sandBorder dark:border-obsidian-border overflow-x-auto shadow-soft">
+                        <table class="w-full text-right text-sm min-w-[600px]">
+                            <thead class="bg-sidebar-light/70 dark:bg-sidebar-dark text-stoneText-secondary dark:text-[#9CA3AF] text-xs border-b border-sandBorder dark:border-obsidian-border">
+                                <tr>
+                                    <th class="py-3 px-4 font-semibold">العنوان</th>
+                                    <th class="py-3 px-4 font-semibold">المجلد</th>
+                                    <th class="py-3 px-4 font-semibold">الحالة</th>
+                                    <th class="py-3 px-4 font-semibold">المدة التقديرية</th>
+                                    <th class="py-3 px-4 font-semibold">آخر تحديث</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sandBorder/60 dark:divide-obsidian-border">
+                                ${topics.map(t => {
+                                    const stats = calculateReadingTime(t.content);
+                                    const st = STATUS_META[t.status] || STATUS_META.draft;
+                                    return `
+                                        <tr onclick="openEditor('${t.id}')" class="cursor-pointer hover:bg-alabaster dark:hover:bg-sidebar-dark/60 transition-colors">
+                                            <td class="py-3.5 px-4 font-semibold text-stoneText-primary dark:text-white">${t.title}</td>
+                                            <td class="py-3.5 px-4 text-xs text-stoneText-secondary dark:text-[#9CA3AF]">${getFolderName(t.folderId)}</td>
+                                            <td class="py-3.5 px-4">
+                                                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${st.color}">
+                                                    <span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>
+                                                    ${st.label}
+                                                </span>
+                                            </td>
+                                            <td class="py-3.5 px-4 text-xs text-bronze-light dark:text-bronze-dark font-semibold">${stats.minutes} دقيقة</td>
+                                            <td class="py-3.5 px-4 text-xs text-stoneText-secondary dark:text-[#9CA3AF]">${t.updatedAt}</td>
+                                        </tr>
+                                    `;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            } else if (viewMode === 'kanban') {
+                const columns = ['idea', 'draft', 'ready', 'delivered'];
+                container.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-start">
+                        ${columns.map(col => {
+                            const st = STATUS_META[col];
+                            const colTopics = topics.filter(t => t.status === col);
+                            return `
+                                <div class="bg-sidebar-light/80 dark:bg-sidebar-dark/80 rounded-xl p-3 border border-sandBorder dark:border-obsidian-border">
+                                    <div class="flex items-center justify-between px-1 mb-3">
+                                        <span class="inline-flex items-center gap-2 font-bold text-xs text-stoneText-primary dark:text-white">
+                                            <span class="w-2 h-2 rounded-full ${st.dot}"></span>
+                                            ${st.label}
+                                        </span>
+                                        <span class="text-[11px] bg-white dark:bg-obsidian-surface px-2 py-0.5 rounded-full font-semibold text-stoneText-secondary dark:text-gray-400 border border-sandBorder/60 dark:border-obsidian-border">${colTopics.length}</span>
+                                    </div>
+                                    <div class="space-y-2.5">
+                                        ${colTopics.map(t => `
+                                            <div onclick="openEditor('${t.id}')" class="cursor-pointer bg-white dark:bg-obsidian-surface p-3.5 rounded-xl border border-sandBorder dark:border-obsidian-border shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-bronze-light/50 dark:hover:border-bronze-dark/40 transition-all">
+                                                <h4 class="font-semibold text-[13px] text-stoneText-primary dark:text-white mb-2 leading-snug">${t.title}</h4>
+                                                <div class="flex items-center justify-between text-[11px] text-stoneText-secondary dark:text-[#9CA3AF]">
+                                                    <span>${getFolderName(t.folderId)}</span>
+                                                    <span class="text-bronze-light dark:text-bronze-dark font-semibold">${calculateReadingTime(t.content).minutes} د</span>
+                                                </div>
+                                            </div>
+                                        `).join('') || `<p class="text-[11px] text-center text-stoneText-secondary/60 py-6">لا توجد عناصر</p>`}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        function emptyState(title, subtitle) {
+            return `
+                <div class="flex flex-col items-center justify-center py-20 text-center bg-white dark:bg-obsidian-surface rounded-2xl border border-dashed border-sandBorder dark:border-obsidian-border">
+                    <div class="w-12 h-12 rounded-2xl bg-alabaster dark:bg-sidebar-dark flex items-center justify-center text-bronze-light dark:text-bronze-dark mb-3">
+                        <i data-lucide="inbox" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-stoneText-primary dark:text-white mb-1">${title}</h3>
+                    <p class="text-xs text-stoneText-secondary dark:text-[#9CA3AF]">${subtitle}</p>
+                </div>
+            `;
+        }
+
+        // --- Rich Text Editor Commands ---
+        let savedSelection = null;
+
+        function execCmd(command, value = null) {
+            const editor = document.getElementById('edit-content');
+            editor.focus();
+            document.execCommand(command, false, value);
+            updateLiveStats();
+        }
+
+        function applyEditorHeadingOrSize(val) {
+            const editor = document.getElementById('edit-content');
+            editor.focus();
+            if (val === 'p' || val === 'h1' || val === 'h2' || val === 'h3') {
+                document.execCommand('formatBlock', false, `<${val}>`);
+            } else if (val.startsWith('size-')) {
+                const sz = val.split('-')[1];
+                document.execCommand('fontSize', false, sz);
+            }
+            updateLiveStats();
+        }
+
+        function insertVerseBlockquote() {
+            const editor = document.getElementById('edit-content');
+            editor.focus();
+            const sel = window.getSelection();
+            const selectedText = sel && sel.toString().trim()
+                ? sel.toString()
+                : 'اكتب الآية أو المقولة هنا...';
+            const html = `<blockquote>${selectedText}</blockquote><p><br></p>`;
+            document.execCommand('insertHTML', false, html);
+            updateLiveStats();
+        }
+
+        function openLinkModal() {
+            const sel = window.getSelection();
+            if (sel && sel.rangeCount > 0) {
+                savedSelection = sel.getRangeAt(0).cloneRange();
+            }
+            document.getElementById('link-url-input').value = '';
+            document.getElementById('link-modal').classList.remove('hidden');
+        }
+
+        function closeLinkModal() {
+            document.getElementById('link-modal').classList.add('hidden');
+        }
+
+        function confirmInsertLink() {
+            const url = document.getElementById('link-url-input').value.trim();
+            closeLinkModal();
+            if (!url) return;
+            const editor = document.getElementById('edit-content');
+            editor.focus();
+            if (savedSelection) {
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(savedSelection);
+            }
+            document.execCommand('createLink', false, url);
+            updateLiveStats();
+            showToast('تم إدراج الرابط بنجاح');
+        }
+
+        // --- Topic Editor ---
+        function createNewTopic() {
+            editingTopicId = null;
+            populateFolderSelect();
+            document.getElementById('edit-title').value = '';
+            document.getElementById('edit-folder').value = (currentSection !== 'all' && currentSection !== 'vault') ? currentSection : (state.folders[0]?.id || '');
+            document.getElementById('edit-status').value = 'draft';
+            document.getElementById('edit-tags').value = '';
+            document.getElementById('edit-content').innerHTML = '';
+            document.getElementById('btn-delete-topic').classList.add('hidden');
+            renderHistoryLog([]);
+            renderEditorDrawer();
+            updateLiveStats();
+            document.getElementById('editor-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function openEditor(id) {
+            const topic = state.topics.find(t => t.id === id);
+            if (!topic) return;
+            editingTopicId = id;
+            populateFolderSelect();
+            document.getElementById('edit-title').value = topic.title;
+            document.getElementById('edit-folder').value = topic.folderId;
+            document.getElementById('edit-status').value = topic.status;
+            document.getElementById('edit-tags').value = topic.tags.join(', ');
+            document.getElementById('edit-content').innerHTML = topic.content;
+            document.getElementById('btn-delete-topic').classList.remove('hidden');
+            renderHistoryLog(topic.history || []);
+            renderEditorDrawer();
+            updateLiveStats();
+            document.getElementById('editor-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeEditor() {
+            stopVoiceDictation();
+            document.getElementById('editor-modal').classList.add('hidden');
+            document.getElementById('editor-drawer').classList.add('hidden');
+            document.getElementById('anti-repeat-alert').classList.add('hidden');
+        }
+        // --- History Log & Anti-Repeat Alert ---
+        function findRepeatWarning(location, dateStr) {
+            if (!editingTopicId || !location.trim()) return null;
+            const topic = state.topics.find(t => t.id === editingTopicId);
+            if (!topic || !topic.history) return null;
+            const normLoc = location.trim().toLowerCase();
+            const targetDate = dateStr ? new Date(dateStr) : new Date();
+            for (const h of topic.history) {
+                if (h.location.trim().toLowerCase() === normLoc) {
+                    const prevDate = new Date(h.date);
+                    const diffDays = Math.abs((targetDate - prevDate) / (1000 * 60 * 60 * 24));
+                    if (diffDays < 365) {
+                        return { date: h.date, location: h.location, days: Math.round(diffDays) };
+                    }
+                }
+            }
+            return null;
+        }
+
+        function checkAntiRepeatLive() {
+            const loc = document.getElementById('hist-location').value;
+            const date = document.getElementById('hist-date').value;
+            const alertBox = document.getElementById('anti-repeat-alert');
+            const alertText = document.getElementById('anti-repeat-text');
+            const warn = findRepeatWarning(loc, date);
+            if (warn) {
+                alertText.innerHTML = `تنبيه «لا تكرر العظة»: لقد ألقيت هذه العظة بالفعل في <b>${warn.location}</b> بتاريخ <b>${warn.date}</b> (منذ أقل من سنة - ${warn.days} يوم).`;
+                alertBox.classList.remove('hidden');
+                lucide.createIcons();
+            } else {
+                alertBox.classList.add('hidden');
+            }
+        }
+
+        function renderHistoryLog(history) {
+            const list = document.getElementById('edit-history-list');
+            if (!history || history.length === 0) {
+                list.innerHTML = `<p class="text-xs text-slate-400">لم يتم تسجيل مرات إلقاء لهذا الموضوع بعد.</p>`;
+                return;
+            }
+            list.innerHTML = history.map((h) => `
+                <div class="flex items-center justify-between text-xs bg-slate-50 dark:bg-navy-800 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700">
+                    <div class="flex flex-wrap gap-2 items-center">
+                        <span class="font-bold text-gold-600 dark:text-gold-400">${h.date}</span>
+                        <span class="font-semibold text-slate-800 dark:text-slate-200">${h.location}</span>
+                        ${h.notes ? `<span class="text-slate-500">— ${h.notes}</span>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addHistoryLog() {
+            if (!editingTopicId) return showToast('يرجى حفظ الموضوع أولاً', 'error');
+            const date = document.getElementById('hist-date').value || new Date().toISOString().split('T')[0];
+            const location = document.getElementById('hist-location').value.trim();
+            const notes = document.getElementById('hist-notes').value.trim();
+            if (!location) return showToast('يرجى كتابة المكان أو الاجتماع', 'error');
+            const warn = findRepeatWarning(location, date);
+            const topic = state.topics.find(t => t.id === editingTopicId);
+            if (!topic.history) topic.history = [];
+            topic.history.unshift({ date, location, notes });
+            saveState();
+            renderHistoryLog(topic.history);
+            document.getElementById('hist-location').value = '';
+            document.getElementById('hist-notes').value = '';
+            document.getElementById('anti-repeat-alert').classList.add('hidden');
+            if (warn) {
+                showToast(`تمت الإضافة مع تنبيه: مكررة في نفس المكان بتاريخ ${warn.date}`, 'error');
+            } else {
+                showToast('تمت إضافة سجل الإلقاء');
+            }
+        }
+
+        // --- Editor Side Drawer (Vault & Smart Verse Lookup) ---
+        function toggleEditorDrawer() {
+            document.getElementById('editor-drawer').classList.toggle('hidden');
+            renderSmartVerses();
+        }
+        function switchDrawerTab(tab) {
+            const vaultList = document.getElementById('drawer-vault-list');
+            const versesPanel = document.getElementById('drawer-verses-panel');
+            const btnVault = document.getElementById('drawer-tab-vault');
+            const btnVerses = document.getElementById('drawer-tab-verses');
+            const activeCls = 'px-2.5 py-1 rounded-md bg-slateInk dark:bg-bronze-dark text-white dark:text-obsidian-bg transition-all';
+            const inactiveCls = 'px-2.5 py-1 rounded-md text-stoneText-secondary dark:text-gray-300 transition-all';
+            if (tab === 'vault') {
+                vaultList.classList.remove('hidden');
+                versesPanel.classList.add('hidden');
+                btnVault.className = activeCls;
+                btnVerses.className = inactiveCls;
+            } else {
+                vaultList.classList.add('hidden');
+                versesPanel.classList.remove('hidden');
+                btnVerses.className = activeCls;
+                btnVault.className = inactiveCls;
+                renderSmartVerses();
+            }
+        }
+        function renderSmartVerses() {
+            const list = document.getElementById('drawer-verses-list');
+            if (!list) return;
+            const cat = document.getElementById('verse-category-filter')?.value || 'all';
+            const items = cat === 'all' ? SMART_VERSES : SMART_VERSES.filter(v => v.cat === cat);
+            list.innerHTML = items.map((v, idx) => `
+                <div onclick="insertSmartVerse(${SMART_VERSES.indexOf(v)})" class="cursor-pointer bg-white dark:bg-obsidian-surface p-3 rounded-xl border border-sandBorder dark:border-obsidian-border hover:border-bronze-light transition-all">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[11px] font-bold text-bronze-light dark:text-bronze-dark">${v.ref}</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-alabaster dark:bg-sidebar-dark text-stoneText-secondary dark:text-gray-400">${v.cat}</span>
+                    </div>
+                    <p class="font-reading text-xs text-stoneText-primary dark:text-gray-200 leading-relaxed">${v.text}</p>
+                </div>
+            `).join('');
+        }
+        function insertSmartVerse(index) {
+            const v = SMART_VERSES[index];
+            if (!v) return;
+            const editor = document.getElementById('edit-content');
+            editor.innerHTML += `<blockquote>«${v.text}»<br><small style="color: #B48A4E;">— ${v.ref}</small></blockquote><p><br></p>`;
+            updateLiveStats();
+            showToast(`تم إدراج شاهد ${v.ref}`);
+        }
+        function renderEditorDrawer() {
+            const list = document.getElementById('drawer-vault-list');
+            list.innerHTML = state.vault.map(v => `
+                <div onclick="insertVaultIntoEditor('${v.id}')" class="cursor-pointer bg-white dark:bg-navy-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-gold-500 transition-all">
+                    <h5 class="text-xs font-bold text-slate-800 dark:text-white mb-1">${v.title}</h5>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-3">${v.content}</p>
+                </div>
+            `).join('');
+        }
+        function insertVaultIntoEditor(id) {
+            const item = state.vault.find(v => v.id === id);
+            if (!item) return;
+            const editor = document.getElementById('edit-content');
+            editor.innerHTML += `<blockquote><b>${item.title}:</b><br>${item.content}</blockquote><p><br></p>`;
+            updateLiveStats();
+            showToast('تم إدراج المقتطف في النص');
+        }
+
+        // --- Voice-to-Text (Arabic Dictation) ---
+        function toggleVoiceDictation() {
+            if (isVoiceRecording) {
+                stopVoiceDictation();
+                return;
+            }
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                showToast('متصفحك لا يدعم الإملاء الصوتي المباشر، جرّب Chrome أو Edge', 'error');
+                return;
+            }
+            speechRecognition = new SpeechRecognition();
+            speechRecognition.lang = 'ar-EG';
+            speechRecognition.continuous = true;
+            speechRecognition.interimResults = false;
+
+            speechRecognition.onstart = () => {
+                isVoiceRecording = true;
+                const btn = document.getElementById('voice-dictation-btn');
+                const label = document.getElementById('voice-status-label');
+                if (btn) btn.classList.add('bg-rose-600', 'text-white', 'border-rose-600', 'animate-pulse');
+                if (label) label.textContent = 'جاري الاستماع...';
+                showToast('تحدث الآن باللغة العربية...');
+            };
+
+            speechRecognition.onresult = (event) => {
+                const editor = document.getElementById('edit-content');
+                let transcript = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    if (event.results[i].isFinal) {
+                        transcript += event.results[i][0].transcript + ' ';
+                    }
+                }
+                if (transcript.trim()) {
+                    editor.focus();
+                    document.execCommand('insertText', false, transcript);
+                    updateLiveStats();
+                }
+            };
+
+            speechRecognition.onerror = () => {
+                stopVoiceDictation();
+                showToast('تعذّر الوصول للميكروفون، تأكد من الصلاحية', 'error');
+            };
+
+            speechRecognition.onend = () => {
+                if (isVoiceRecording) stopVoiceDictation();
+            };
+
+            speechRecognition.start();
+        }
+
+        function stopVoiceDictation() {
+            isVoiceRecording = false;
+            if (speechRecognition) {
+                try { speechRecognition.stop(); } catch (e) {}
+                speechRecognition = null;
+            }
+            const btn = document.getElementById('voice-dictation-btn');
+            const label = document.getElementById('voice-status-label');
+            if (btn) btn.classList.remove('bg-rose-600', 'text-white', 'border-rose-600', 'animate-pulse');
+            if (label) label.textContent = 'إملاء صوتي';
+        }
+
+        function updateLiveStats() {
+            const html = document.getElementById('edit-content').innerHTML;
+            const { words, minutes } = calculateReadingTime(html);
+            document.getElementById('editor-est-time').textContent = `المدة المتوقعة: ${minutes} دقيقة`;
+            document.getElementById('editor-word-count').textContent = `${words} كلمة`;
+        }
+
+        function applyTemplate(type) {
+            const editor = document.getElementById('edit-content');
+            let tpl = '';
+            if (type === 'full') {
+                tpl = `<h2>مقدمة شيقة</h2><p>اكتب مدخلاً يجذب انتباه المستمعين...</p><h2>القراءة الأساسية</h2><blockquote>«اكتب الشاهد والآية المحورية هنا»</blockquote><h2>النقاط الرئيسية</h2><ol><li>النقطة الأولى:</li><li>النقطة الثانية:</li><li>النقطة الثالثة:</li></ol><hr><h2>تطبيق عملي</h2><p>كيف نعيش هذه الرسالة في أسبوعنا؟</p><h2>صلاة ختامية</h2><p><i>يا رب...</i></p>`;
+            } else if (type === 'reflection') {
+                tpl = `<h2>الآية المحورية</h2><blockquote>«اكتب الآية هنا»</blockquote><h2>فكرة للتأمل</h2><p>...</p><h2>رسالة اليوم</h2><p>...</p>`;
+            } else if (type === 'bibleStudy') {
+                tpl = `<h2>الخلفية التاريخية للنص</h2><p>...</p><h2>تفسير الآيات الرئيسية</h2><p>...</p><h2>أسئلة للنقاش</h2><ol><li></li><li></li></ol><h2>الخلاصة</h2><p>...</p>`;
+            }
+            editor.innerHTML = editor.innerHTML ? editor.innerHTML + tpl : tpl;
+            updateLiveStats();
+            showToast('تم إدراج القالب بنجاح');
+        }
+
+        function saveCurrentTopic() {
+            const title = document.getElementById('edit-title').value.trim();
+            if (!title) return showToast('يرجى إدخال عنوان الموضوع', 'error');
+            const folderId = document.getElementById('edit-folder').value;
+            const status = document.getElementById('edit-status').value;
+            const tags = document.getElementById('edit-tags').value.split(',').map(s => s.trim()).filter(Boolean);
+            const content = document.getElementById('edit-content').innerHTML;
+            const updatedAt = new Date().toISOString().split('T')[0];
+
+            if (editingTopicId) {
+                const idx = state.topics.findIndex(t => t.id === editingTopicId);
+                if (idx !== -1) {
+                    state.topics[idx] = { ...state.topics[idx], title, folderId, status, tags, content, updatedAt };
+                }
+            } else {
+                const newTopic = { id: 't-' + Date.now(), title, folderId, status, tags, content, updatedAt, history: [] };
+                state.topics.unshift(newTopic);
+                editingTopicId = newTopic.id;
+                document.getElementById('btn-delete-topic').classList.remove('hidden');
+            }
+            saveState();
+            renderAll();
+            showToast('تم حفظ الموضوع بنجاح');
+        }
+
+        function deleteCurrentTopic() {
+            if (!editingTopicId) return;
+            state.topics = state.topics.filter(t => t.id !== editingTopicId);
+            saveState();
+            closeEditor();
+            renderAll();
+            showToast('تم حذف الموضوع');
+        }
+
+        // --- History Log ---
+        function renderHistoryLog(history) {
+            const list = document.getElementById('edit-history-list');
+            if (!history || history.length === 0) {
+                list.innerHTML = `<p class="text-xs text-slate-400">لم يتم تسجيل مرات إلقاء لهذا الموضوع بعد.</p>`;
+                return;
+            }
+            list.innerHTML = history.map((h, i) => `
+                <div class="flex items-center justify-between text-xs bg-slate-50 dark:bg-navy-800 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700">
+                    <div class="flex flex-wrap gap-2 items-center">
+                        <span class="font-bold text-gold-600 dark:text-gold-400">${h.date}</span>
+                        <span class="font-semibold text-slate-800 dark:text-slate-200">${h.location}</span>
+                        ${h.notes ? `<span class="text-slate-500">— ${h.notes}</span>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addHistoryLog() {
+            if (!editingTopicId) return showToast('يرجى حفظ الموضوع أولاً', 'error');
+            const date = document.getElementById('hist-date').value || new Date().toISOString().split('T')[0];
+            const location = document.getElementById('hist-location').value.trim();
+            const notes = document.getElementById('hist-notes').value.trim();
+            if (!location) return showToast('يرجى كتابة المكان أو الاجتماع', 'error');
+            const topic = state.topics.find(t => t.id === editingTopicId);
+            if (!topic.history) topic.history = [];
+            topic.history.unshift({ date, location, notes });
+            saveState();
+            renderHistoryLog(topic.history);
+            document.getElementById('hist-location').value = '';
+            document.getElementById('hist-notes').value = '';
+            showToast('تمت إضافة سجل الإلقاء');
+        }
+
+        // --- Editor Side Drawer (Vault Insert) ---
+        function toggleEditorDrawer() {
+            document.getElementById('editor-drawer').classList.toggle('hidden');
+        }
+        function renderEditorDrawer() {
+            const list = document.getElementById('drawer-vault-list');
+            list.innerHTML = state.vault.map(v => `
+                <div onclick="insertVaultIntoEditor('${v.id}')" class="cursor-pointer bg-white dark:bg-navy-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-gold-500 transition-all">
+                    <h5 class="text-xs font-bold text-slate-800 dark:text-white mb-1">${v.title}</h5>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-3">${v.content}</p>
+                </div>
+            `).join('');
+        }
+        function insertVaultIntoEditor(id) {
+            const item = state.vault.find(v => v.id === id);
+            if (!item) return;
+            const editor = document.getElementById('edit-content');
+            editor.innerHTML += `<blockquote><b>${item.title}:</b><br>${item.content}</blockquote><p><br></p>`;
+            updateLiveStats();
+            showToast('تم إدراج المقتطف في النص');
+        }
+
+        // --- Export / Copy / Print ---
+        function copySummaryWhatsApp() {
+            const title = document.getElementById('edit-title').value || 'موضوع جديد';
+            const content = stripHtml(document.getElementById('edit-content').innerHTML);
+            const text = `*${title}*\n\n${content}\n\n_تم الإعداد عبر دَفْتَر (Daftar)_`;
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('تم نسخ الملخص للواتساب بنجاح');
+        }
+
+        function printSermon() {
+            const title = document.getElementById('edit-title').value;
+            const content = document.getElementById('edit-content').innerHTML;
+            const printArea = document.getElementById('print-area');
+            printArea.innerHTML = `<h1 style="font-size:28px;font-weight:bold;margin-bottom:16px;">${title}</h1><div class="presenter-rich" style="font-size:16px;line-height:1.9;">${content}</div>`;
+            window.print();
+        }
+
+        // --- Presenter / Pulpit Mode ---
+        function enterPresenterMode() {
+            const title = document.getElementById('edit-title').value || 'بدون عنوان';
+            const content = document.getElementById('edit-content').innerHTML || '<p>لا يوجد نص للعرض.</p>';
+            const { minutes } = calculateReadingTime(content);
+            document.getElementById('presenter-title').textContent = title;
+            document.getElementById('presenter-content').innerHTML = content;
+            timerSeconds = Math.max(5, minutes) * 60;
+            updateTimerDisplay();
+            document.getElementById('presenter-mode').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function exitPresenterMode() {
+            pauseTimer();
+            stopAutoScroll();
+            isOutlineMode = false;
+            document.getElementById('presenter-cards-container').classList.add('hidden');
+            document.getElementById('presenter-scroll-container').classList.remove('hidden');
+            const btn = document.getElementById('outline-cards-btn');
+            if (btn) {
+                btn.classList.remove('bg-bronze-dark', 'text-obsidian-bg', 'border-transparent');
+                btn.classList.add('bg-[#1A1E26]', 'text-gray-300');
+            }
+            document.getElementById('presenter-mode').classList.add('hidden');
+        }
+
+        // --- Outline Cards Mode (Headings & Verses Only) ---
+        function toggleOutlineCardsMode() {
+            isOutlineMode = !isOutlineMode;
+            const scrollBox = document.getElementById('presenter-scroll-container');
+            const cardsBox = document.getElementById('presenter-cards-container');
+            const btn = document.getElementById('outline-cards-btn');
+
+            if (isOutlineMode) {
+                stopAutoScroll();
+                const tmp = document.createElement('div');
+                tmp.innerHTML = document.getElementById('presenter-content').innerHTML;
+                const nodes = tmp.querySelectorAll('h1, h2, h3, blockquote');
+                outlineCards = [];
+                nodes.forEach(n => {
+                    const txt = (n.innerText || n.textContent || '').trim();
+                    if (txt) {
+                        outlineCards.push({
+                            type: n.tagName.toLowerCase() === 'blockquote' ? 'آية / اقتباس' : 'عنوان رئيسي',
+                            html: n.innerHTML
+                        });
+                    }
+                });
+                if (outlineCards.length === 0) {
+                    outlineCards.push({ type: 'بطاقة العرض', html: document.getElementById('presenter-title').textContent });
+                }
+                currentOutlineIndex = 0;
+                renderOutlineCard();
+                scrollBox.classList.add('hidden');
+                cardsBox.classList.remove('hidden');
+                btn.classList.add('bg-bronze-dark', 'text-obsidian-bg', 'border-transparent');
+                btn.classList.remove('bg-[#1A1E26]', 'text-gray-300');
+            } else {
+                cardsBox.classList.add('hidden');
+                scrollBox.classList.remove('hidden');
+                btn.classList.remove('bg-bronze-dark', 'text-obsidian-bg', 'border-transparent');
+                btn.classList.add('bg-[#1A1E26]', 'text-gray-300');
+            }
+            lucide.createIcons();
+        }
+
+        function renderOutlineCard() {
+            const card = outlineCards[currentOutlineIndex];
+            if (!card) return;
+            document.getElementById('outline-card-badge').textContent = card.type;
+            document.getElementById('outline-card-body').innerHTML = card.html;
+            document.getElementById('outline-card-counter').textContent = `${currentOutlineIndex + 1} / ${outlineCards.length}`;
+        }
+
+        function stepOutlineCard(delta) {
+            if (outlineCards.length === 0) return;
+            currentOutlineIndex = (currentOutlineIndex + delta + outlineCards.length) % outlineCards.length;
+            renderOutlineCard();
+        }
+
+        function toggleAutoScroll() {
+            if (isAutoScrolling) stopAutoScroll();
+            else startAutoScroll();
+        }
+
+        function startAutoScroll() {
+            isAutoScrolling = true;
+            const btn = document.getElementById('autoscroll-btn');
+            btn.classList.add('bg-bronze-dark', 'text-obsidian-bg', 'border-transparent');
+            btn.classList.remove('bg-[#1A1E26]', 'text-gray-300');
+            const container = document.getElementById('presenter-scroll-container');
+            autoScrollInterval = setInterval(() => {
+                container.scrollTop += 1;
+            }, 60);
+        }
+
+        function stopAutoScroll() {
+            isAutoScrolling = false;
+            clearInterval(autoScrollInterval);
+            const btn = document.getElementById('autoscroll-btn');
+            if (btn) {
+                btn.classList.remove('bg-bronze-dark', 'text-obsidian-bg', 'border-transparent');
+                btn.classList.add('bg-[#1A1E26]', 'text-gray-300');
+            }
+        }
+
+        function adjustPresenterFont(delta) {
+            presenterFontSize = Math.min(48, Math.max(18, presenterFontSize + delta));
+            document.getElementById('presenter-content').style.fontSize = `${presenterFontSize}px`;
+        }
+
+        function updateTimerDisplay() {
+            const m = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+            const s = (timerSeconds % 60).toString().padStart(2, '0');
+            const el = document.getElementById('timer-display');
+            el.textContent = `${m}:${s}`;
+            if (timerSeconds === 0) el.className = 'font-mono text-2xl font-bold tracking-wider text-red-500 animate-pulse';
+            else if (timerSeconds <= 300) el.className = 'font-mono text-2xl font-bold tracking-wider text-amber-400';
+            else el.className = 'font-mono text-2xl font-bold tracking-wider text-emerald-400';
+        }
+
+        function toggleTimer() {
+            if (isTimerRunning) pauseTimer();
+            else startTimer();
+        }
+
+        function startTimer() {
+            if (timerSeconds <= 0) return;
+            isTimerRunning = true;
+            document.getElementById('timer-toggle-btn').innerHTML = `<i data-lucide="pause" class="w-4 h-4"></i>`;
+            lucide.createIcons();
+            timerInterval = setInterval(() => {
+                if (timerSeconds > 0) {
+                    timerSeconds--;
+                    updateTimerDisplay();
+                } else {
+                    pauseTimer();
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            isTimerRunning = false;
+            clearInterval(timerInterval);
+            document.getElementById('timer-toggle-btn').innerHTML = `<i data-lucide="play" class="w-4 h-4"></i>`;
+            lucide.createIcons();
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            const content = document.getElementById('edit-content').innerHTML;
+            timerSeconds = Math.max(5, calculateReadingTime(content).minutes) * 60;
+            updateTimerDisplay();
+        }
+
+        // --- Folder Management Modals ---
+        function openNewFolderModal() {
+            const parentSelect = document.getElementById('new-folder-parent');
+            const rootFolders = state.folders.filter(f => !f.parentId);
+            parentSelect.innerHTML = `<option value="">بدون مجلد أب (مجلد رئيسي)</option>` +
+                rootFolders.map(f => `<option value="${f.id}">${f.name}</option>`).join('');
+            document.getElementById('new-folder-name').value = '';
+            document.getElementById('folder-modal').classList.remove('hidden');
+        }
+
+        function closeFolderModal() {
+            document.getElementById('folder-modal').classList.add('hidden');
+        }
+
+        function saveNewFolder() {
+            const name = document.getElementById('new-folder-name').value.trim();
+            const parentId = document.getElementById('new-folder-parent').value || null;
+            if (!name) return showToast('يرجى إدخال اسم المجلد', 'error');
+            const newFolder = { id: 'f-' + Date.now(), name, parentId };
+            state.folders.push(newFolder);
+            if (parentId) expandedFolders.add(parentId);
+            saveState();
+            closeFolderModal();
+            renderAll();
+            showToast('تم إنشاء المجلد بنجاح');
+        }
+
+        // --- Vault (Illustrations & Quotes) Modals ---
+        function openVaultModal() {
+            document.getElementById('vault-title').value = '';
+            document.getElementById('vault-type').value = 'story';
+            document.getElementById('vault-content').value = '';
+            document.getElementById('vault-tags').value = '';
+            document.getElementById('vault-modal').classList.remove('hidden');
+        }
+
+        function closeVaultModal() {
+            document.getElementById('vault-modal').classList.add('hidden');
+        }
+
+        function saveNewVaultItem() {
+            const title = document.getElementById('vault-title').value.trim();
+            const type = document.getElementById('vault-type').value;
+            const content = document.getElementById('vault-content').value.trim();
+            const tags = document.getElementById('vault-tags').value.split(',').map(s => s.trim()).filter(Boolean);
+            if (!title || !content) return showToast('يرجى إدخال العنوان والنص', 'error');
+            state.vault.unshift({ id: 'v-' + Date.now(), title, type, content, tags });
+            saveState();
+            closeVaultModal();
+            renderAll();
+            showToast('تم حفظ المقتطف في البنك بنجاح');
+        }
+
+        function deleteVaultItem(id) {
+            state.vault = state.vault.filter(v => v.id !== id);
+            saveState();
+            renderAll();
+            showToast('تم حذف المقتطف');
+        }
+
+        // --- Mobile App Export (PWA) & Backup/Restore ---
+        let deferredPwaPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPwaPrompt = e;
+            const banner = document.getElementById('pwa-install-banner');
+            if (banner) banner.classList.remove('hidden');
+        });
+
+        function openMobileExportModal() {
+            document.getElementById('mobile-export-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeMobileExportModal() {
+            document.getElementById('mobile-export-modal').classList.add('hidden');
+        }
+
+        async function triggerPwaInstall() {
+            if (!deferredPwaPrompt) return;
+            deferredPwaPrompt.prompt();
+            const { outcome } = await deferredPwaPrompt.userChoice;
+            if (outcome === 'accepted') {
+                showToast('تم تثبيت التطبيق بنجاح!');
+            }
+            deferredPwaPrompt = null;
+            document.getElementById('pwa-install-banner').classList.add('hidden');
+        }
+
+        function exportBackupJSON() {
+            const dataStr = JSON.stringify(state, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const date = new Date().toISOString().split('T')[0];
+            a.href = url;
+            a.download = `daftar_backup_${date}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('تم تصدير النسخة الاحتياطية بنجاح');
+        }
+
+        async function shareBackupFile() {
+            const date = new Date().toISOString().split('T')[0];
+            const fileName = `daftar_backup_${date}.json`;
+            const dataStr = JSON.stringify(state, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const file = new File([blob], fileName, { type: 'application/json' });
+
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                try {
+                    await navigator.share({
+                        title: 'نسخة احتياطية - دَفْتَر (Daftar)',
+                        text: `ملف النسخة الاحتياطية لتطبيق دَفْتَر بتاريخ ${date}`,
+                        files: [file]
+                    });
+                    showToast('تم فتح قائمة المشاركة لإرسال النسخة الاحتياطية');
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+            // Fallback for browsers that do not support direct file sharing
+            exportBackupJSON();
+            showToast('تم تحميل الملف! ارفعه الآن على Google Drive أو OneDrive أو واتساب');
+        }
+
+        function importBackupJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed && Array.isArray(parsed.topics) && Array.isArray(parsed.folders)) {
+                        state = parsed;
+                        saveState();
+                        closeMobileExportModal();
+                        renderAll();
+                        showToast('تم استيراد جميع البيانات بنجاح!');
+                    } else {
+                        showToast('ملف النسخة الاحتياطية غير صالح', 'error');
+                    }
+                } catch (err) {
+                    showToast('حدث خطأ أثناء قراءة الملف', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // --- Status Metadata & Core Helpers ---
+        const STATUS_META = {
+            idea: { label: 'فكرة', dot: 'bg-slate-400', color: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300' },
+            draft: { label: 'جاري التحضير', dot: 'bg-amber-500', color: 'bg-amber-50 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300' },
+            ready: { label: 'جاهز للإلقاء', dot: 'bg-emerald-500', color: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300' },
+            delivered: { label: 'تم إلقاؤه', dot: 'bg-blue-500', color: 'bg-blue-50 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300' }
+        };
+
+        function saveState() {
+            localStorage.setItem('sermonStudioData', JSON.stringify(state));
+        }
+
+        function populateFolderSelect() {
+            const select = document.getElementById('edit-folder');
+            if (!select) return;
+            select.innerHTML = state.folders.map(f => `<option value="${f.id}">${f.name}</option>`).join('');
+        }
+
+        function init() {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+            setViewMode(viewMode);
+            renderAll();
+        }
+
+        // Start App
+        window.onload = init;
+    </script>
+</body>
+</html>
