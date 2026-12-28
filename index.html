@@ -11,8 +11,8 @@
     <!-- Custom App Logo / Icon (SVG Data URI for Favicon & Mobile Install) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%231E293B'/%3E%3Crect x='8' y='8' width='104' height='104' rx='22' fill='none' stroke='%23D4AF72' stroke-opacity='0.28' stroke-width='2'/%3E%3Cpath d='M30 82C30 78 36 74 48 74C55 74 58 77 60 81C62 77 65 74 72 74C84 74 90 78 90 82' fill='none' stroke='%23D4AF72' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M60 81V55' stroke='%23D4AF72' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M42 63L77 28C82 23 89 26 86 35C82 47 72 56 59 61L42 63Z' fill='%23D4AF72'/%3E%3Cpath d='M42 63L65 40' stroke='%231E293B' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%231E293B'/%3E%3Crect x='8' y='8' width='104' height='104' rx='22' fill='none' stroke='%23D4AF72' stroke-opacity='0.28' stroke-width='2'/%3E%3Cpath d='M30 82C30 78 36 74 48 74C55 74 58 77 60 81C62 77 65 74 72 74C84 74 90 78 90 82' fill='none' stroke='%23D4AF72' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M60 81V55' stroke='%23D4AF72' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M42 63L77 28C82 23 89 26 86 35C82 47 72 56 59 61L42 63Z' fill='%23D4AF72'/%3E%3Cpath d='M42 63L65 40' stroke='%231E293B' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
-    <!-- Dynamic PWA Manifest (injected via JS for single-file installability) -->
-   <link rel="manifest" href="./manifest.json">
+    <!-- External PWA Manifest for Native-like Mobile Install -->
+    <link rel="manifest" href="./manifest.json">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -599,6 +599,52 @@
 
     <!-- Modal: Insert Link -->
     <div id="link-modal" class="fixed inset-0 z-[70] hidden bg-black/45 backdrop-blur-[2px] flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-obsidian-surface w-full max-w-sm rounded-2xl shadow-soft-lg border border-sandBorder dark:border-obsidian-border p-5 space-y-4">
+            <h3 class="text-sm font-bold">إدراج رابط</h3>
+            <input id="link-url-input" type="url" placeholder="https://example.com" class="w-full text-xs bg-alabaster dark:bg-sidebar-dark border border-sandBorder dark:border-obsidian-border rounded-lg px-3 py-2 outline-none focus:border-bronze-light">
+            <div class="flex justify-end gap-2">
+                <button onclick="closeLinkModal()" class="px-3 py-1.5 rounded-lg text-xs border border-sandBorder dark:border-obsidian-border">إلغاء</button>
+                <button onclick="confirmInsertLink()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slateInk dark:bg-bronze-dark text-white dark:text-obsidian-bg">إدراج</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: New Folder -->
+    <div id="folder-modal" class="fixed inset-0 z-[70] hidden bg-black/45 backdrop-blur-[2px] flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-obsidian-surface w-full max-w-sm rounded-2xl shadow-soft-lg border border-sandBorder dark:border-obsidian-border p-5 space-y-4">
+            <h3 class="text-sm font-bold">إنشاء مجلد جديد</h3>
+            <div class="space-y-2.5">
+                <input id="new-folder-name" type="text" placeholder="اسم المجلد..." class="w-full text-xs bg-alabaster dark:bg-sidebar-dark border border-sandBorder dark:border-obsidian-border rounded-lg px-3 py-2 outline-none focus:border-bronze-light">
+                <select id="new-folder-parent" class="w-full text-xs bg-alabaster dark:bg-sidebar-dark border border-sandBorder dark:border-obsidian-border rounded-lg px-3 py-2 outline-none"></select>
+            </div>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeFolderModal()" class="px-3 py-1.5 rounded-lg text-xs border border-sandBorder dark:border-obsidian-border">إلغاء</button>
+                <button onclick="saveNewFolder()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slateInk dark:bg-bronze-dark text-white dark:text-obsidian-bg">حفظ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: New Vault Item -->
+    <div id="vault-modal" class="fixed inset-0 z-[70] hidden bg-black/45 backdrop-blur-[2px] flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-obsidian-surface w-full max-w-md rounded-2xl shadow-soft-lg border border-sandBorder dark:border-obsidian-border p-5 space-y-4">
+            <h3 class="text-sm font-bold">إضافة مقتطف جديد</h3>
+            <div class="space-y-2.5">
+                <input id="vault-title" type="text" placeholder="العنوان..." class="w-full text-xs bg-alabaster dark:bg-sidebar-dark border border-sandBorder dark:border-obsidian-border rounded-lg px-3 py-2 outline-none">
+                <select id="vault-type" class="w-full text-xs bg-alabaster dark:bg-sidebar-dark border border-sandBorder dark:border-obsidian-border rounded-lg px-3 py-2 outline-none">
+                    <option value="story">قصة / تشبيه</option>
+                    <option value="quote">مقولة</option>
+                    <option value="verse">آية وشاهد</option>
+                </select>
+                <textarea id="vault-content" rows="4" placeholder="النص..." class="w-full text-xs bg-alabaster dark:bg-sidebar-dark border border-sandBorder dark:border-obsidian-border rounded-lg px-3 py-2 outline-none"></textarea>
+                <input id="vault-tags" type="text" placeholder="الوسوم (مفصولة بفاصلة)" class="w-full text-xs bg-alabaster dark:bg-sidebar-dark border border-sandBorder dark:border-obsidian-border rounded-lg px-3 py-2 outline-none">
+            </div>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeVaultModal()" class="px-3 py-1.5 rounded-lg text-xs border border-sandBorder dark:border-obsidian-border">إلغاء</button>
+                <button onclick="saveNewVaultItem()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slateInk dark:bg-bronze-dark text-white dark:text-obsidian-bg">حفظ</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal: Mobile App Export & Backup -->
     <div id="mobile-export-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4">
         <div class="bg-white dark:bg-obsidian-surface w-full max-w-lg rounded-2xl shadow-soft-lg border border-sandBorder dark:border-obsidian-border p-5 space-y-4">
@@ -664,9 +710,6 @@
                             فتح OneDrive
                         </a>
                     </div>
-                    <p class="text-[10px] text-stoneText-secondary dark:text-gray-400">
-                        💡 <b>لرفع الموقع أونلاين مجاناً:</b> سمِّ الملف <code>index.html</code> واسحبه داخل موقع <a href="https://app.netlify.com/drop" target="_blank" rel="noopener noreferrer" class="text-bronze-light dark:text-bronze-dark underline font-bold">Netlify Drop</a> لتحصل على رابط خاص بك فوراً.
-                    </p>
                 </div>
             </div>
 
@@ -706,6 +749,10 @@
 
             <!-- Font Size & Auto-Scroll Controls -->
             <div class="flex items-center gap-2">
+                <button onclick="toggleOutlineCardsMode()" id="outline-cards-btn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1A1E26] border border-[#2A303D] text-xs text-gray-300 hover:text-white transition-colors">
+                    <i data-lucide="layout-template" class="w-3.5 h-3.5"></i>
+                    بطاقات
+                </button>
                 <button onclick="toggleAutoScroll()" id="autoscroll-btn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1A1E26] border border-[#2A303D] text-xs text-gray-300 hover:text-white transition-colors">
                     <i data-lucide="arrow-down-circle" class="w-3.5 h-3.5"></i>
                     تمرير تلقائي
@@ -718,6 +765,19 @@
         <!-- Presenter Reading Area -->
         <div id="presenter-scroll-container" class="flex-1 overflow-y-auto px-6 md:px-20 lg:px-40 py-12">
             <div id="presenter-content" class="presenter-rich font-reading leading-[2] font-normal max-w-3xl mx-auto text-[#ECE8DF]" style="font-size: 26px;"></div>
+        </div>
+
+        <!-- Presenter Outline Cards Mode -->
+        <div id="presenter-cards-container" class="hidden flex-1 flex flex-col items-center justify-center px-6 py-10">
+            <div class="w-full max-w-2xl bg-[#15181E] border border-[#262B36] rounded-3xl p-8 md:p-12 text-center space-y-6 shadow-2xl">
+                <span id="outline-card-badge" class="inline-block px-3 py-1 rounded-full bg-bronze-dark/15 text-bronze-dark text-xs font-bold"></span>
+                <div id="outline-card-body" class="text-2xl md:text-4xl font-bold leading-relaxed text-[#ECE8DF]"></div>
+                <div class="flex items-center justify-between pt-6 border-t border-[#262B36]">
+                    <button onclick="stepOutlineCard(-1)" class="px-4 py-2 rounded-xl bg-[#1A1E26] hover:bg-[#252B36] text-xs font-bold">السابق</button>
+                    <span id="outline-card-counter" class="text-xs text-gray-400 font-mono">1 / 1</span>
+                    <button onclick="stepOutlineCard(1)" class="px-4 py-2 rounded-xl bg-bronze-dark text-obsidian-bg text-xs font-bold">التالي</button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -942,14 +1002,12 @@
             document.getElementById('count-all').textContent = state.topics.length;
             document.getElementById('count-vault').textContent = state.vault.length;
 
-            // Highlight active nav item
             const activeCls = 'bg-white dark:bg-obsidian-surface text-stoneText-primary dark:text-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] border border-sandBorder/80 dark:border-obsidian-border';
             const inactiveCls = 'text-stoneText-secondary dark:text-[#9CA3AF] hover:bg-black/5 dark:hover:bg-white/5 border border-transparent';
 
             document.getElementById('nav-all').className = `nav-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-semibold transition-all ${currentSection === 'all' && !activeTagFilter ? activeCls : inactiveCls}`;
             document.getElementById('nav-vault').className = `nav-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-semibold transition-all ${currentSection === 'vault' ? activeCls : inactiveCls}`;
 
-            // Render Folder Tree
             const treeContainer = document.getElementById('folders-tree');
             treeContainer.innerHTML = '';
             const rootFolders = state.folders.filter(f => !f.parentId);
@@ -1000,7 +1058,6 @@
                 treeContainer.appendChild(wrapper);
             });
 
-            // Render Tags
             const tagSet = new Set();
             state.topics.forEach(t => t.tags.forEach(tag => tagSet.add(tag)));
             state.vault.forEach(v => v.tags.forEach(tag => tagSet.add(tag)));
@@ -1065,14 +1122,11 @@
         // --- Filtering Data ---
         function getFilteredTopics() {
             return state.topics.filter(t => {
-                // Folder filter
                 if (currentSection !== 'all' && currentSection !== 'vault') {
                     const childIds = state.folders.filter(f => f.parentId === currentSection).map(f => f.id);
                     if (t.folderId !== currentSection && !childIds.includes(t.folderId)) return false;
                 }
-                // Tag filter
                 if (activeTagFilter && !t.tags.includes(activeTagFilter)) return false;
-                // Search filter
                 if (searchQuery) {
                     const haystack = `${t.title} ${t.content} ${t.tags.join(' ')} ${getFolderName(t.folderId)}`.toLowerCase();
                     if (!haystack.includes(searchQuery)) return false;
@@ -1387,6 +1441,7 @@
             document.getElementById('editor-drawer').classList.add('hidden');
             document.getElementById('anti-repeat-alert').classList.add('hidden');
         }
+
         // --- History Log & Anti-Repeat Alert ---
         function findRepeatWarning(location, dateStr) {
             if (!editingTopicId || !location.trim()) return null;
@@ -1490,7 +1545,7 @@
             if (!list) return;
             const cat = document.getElementById('verse-category-filter')?.value || 'all';
             const items = cat === 'all' ? SMART_VERSES : SMART_VERSES.filter(v => v.cat === cat);
-            list.innerHTML = items.map((v, idx) => `
+            list.innerHTML = items.map((v) => `
                 <div onclick="insertSmartVerse(${SMART_VERSES.indexOf(v)})" class="cursor-pointer bg-white dark:bg-obsidian-surface p-3 rounded-xl border border-sandBorder dark:border-obsidian-border hover:border-bronze-light transition-all">
                     <div class="flex items-center justify-between mb-1.5">
                         <span class="text-[11px] font-bold text-bronze-light dark:text-bronze-dark">${v.ref}</span>
@@ -1646,62 +1701,6 @@
             showToast('تم حذف الموضوع');
         }
 
-        // --- History Log ---
-        function renderHistoryLog(history) {
-            const list = document.getElementById('edit-history-list');
-            if (!history || history.length === 0) {
-                list.innerHTML = `<p class="text-xs text-slate-400">لم يتم تسجيل مرات إلقاء لهذا الموضوع بعد.</p>`;
-                return;
-            }
-            list.innerHTML = history.map((h, i) => `
-                <div class="flex items-center justify-between text-xs bg-slate-50 dark:bg-navy-800 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700">
-                    <div class="flex flex-wrap gap-2 items-center">
-                        <span class="font-bold text-gold-600 dark:text-gold-400">${h.date}</span>
-                        <span class="font-semibold text-slate-800 dark:text-slate-200">${h.location}</span>
-                        ${h.notes ? `<span class="text-slate-500">— ${h.notes}</span>` : ''}
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function addHistoryLog() {
-            if (!editingTopicId) return showToast('يرجى حفظ الموضوع أولاً', 'error');
-            const date = document.getElementById('hist-date').value || new Date().toISOString().split('T')[0];
-            const location = document.getElementById('hist-location').value.trim();
-            const notes = document.getElementById('hist-notes').value.trim();
-            if (!location) return showToast('يرجى كتابة المكان أو الاجتماع', 'error');
-            const topic = state.topics.find(t => t.id === editingTopicId);
-            if (!topic.history) topic.history = [];
-            topic.history.unshift({ date, location, notes });
-            saveState();
-            renderHistoryLog(topic.history);
-            document.getElementById('hist-location').value = '';
-            document.getElementById('hist-notes').value = '';
-            showToast('تمت إضافة سجل الإلقاء');
-        }
-
-        // --- Editor Side Drawer (Vault Insert) ---
-        function toggleEditorDrawer() {
-            document.getElementById('editor-drawer').classList.toggle('hidden');
-        }
-        function renderEditorDrawer() {
-            const list = document.getElementById('drawer-vault-list');
-            list.innerHTML = state.vault.map(v => `
-                <div onclick="insertVaultIntoEditor('${v.id}')" class="cursor-pointer bg-white dark:bg-navy-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-gold-500 transition-all">
-                    <h5 class="text-xs font-bold text-slate-800 dark:text-white mb-1">${v.title}</h5>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-3">${v.content}</p>
-                </div>
-            `).join('');
-        }
-        function insertVaultIntoEditor(id) {
-            const item = state.vault.find(v => v.id === id);
-            if (!item) return;
-            const editor = document.getElementById('edit-content');
-            editor.innerHTML += `<blockquote><b>${item.title}:</b><br>${item.content}</blockquote><p><br></p>`;
-            updateLiveStats();
-            showToast('تم إدراج المقتطف في النص');
-        }
-
         // --- Export / Copy / Print ---
         function copySummaryWhatsApp() {
             const title = document.getElementById('edit-title').value || 'موضوع جديد';
@@ -1751,7 +1750,6 @@
             document.getElementById('presenter-mode').classList.add('hidden');
         }
 
-        // --- Outline Cards Mode (Headings & Verses Only) ---
         function toggleOutlineCardsMode() {
             isOutlineMode = !isOutlineMode;
             const scrollBox = document.getElementById('presenter-scroll-container');
@@ -2002,7 +2000,6 @@
                     if (err && err.name === 'AbortError') return;
                 }
             }
-            // Fallback for browsers that do not support direct file sharing
             exportBackupJSON();
             showToast('تم تحميل الملف! ارفعه الآن على Google Drive أو OneDrive أو واتساب');
         }
@@ -2058,41 +2055,12 @@
             renderAll();
         }
 
-        // --- Dynamic Single-File PWA Setup (Manifest + Service Worker) ---
+        // --- Real External PWA Service Worker Registration ---
         function setupInlinePWA() {
-            try {
-                const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%231E293B'/%3E%3Crect x='12' y='12' width='168' height='168' rx='36' fill='none' stroke='%23D4AF72' stroke-opacity='0.3' stroke-width='4'/%3E%3Cpath d='M48 131C48 125 58 118 77 118C88 118 93 123 96 130C99 123 104 118 115 118C134 118 144 125 144 131' fill='none' stroke='%23D4AF72' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M96 130V88' stroke='%23D4AF72' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M67 101L123 45C131 37 142 42 138 56C131 75 115 90 94 98L67 101Z' fill='%23D4AF72'/%3E%3Cpath d='M67 101L104 64' stroke='%231E293B' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E";
-                const manifest = {
-                    name: 'دَفْتَر (Daftar) — مساحة إعداد العظات',
-                    short_name: 'دَفْتَر',
-                    description: 'تطبيق احترافي لتحضير العظات والموضوعات مع وضع المنبر وبنك المقتطفات.',
-                    start_url: window.location.href,
-                    display: 'standalone',
-                    background_color: '#F8F7F4',
-                    theme_color: '#1E293B',
-                    icons: [
-                        { src: iconSvg, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-                        { src: iconSvg, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
-                    ]
-                };
-                const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-                const manifestURL = URL.createObjectURL(manifestBlob);
-                const manifestLink = document.getElementById('pwa-manifest');
-                if (manifestLink) manifestLink.setAttribute('href', manifestURL);
-
-                // Register lightweight inline Service Worker for installability
-                if ('serviceWorker' in navigator) {
-                    const swCode = `
-                        self.addEventListener('install', (e) => self.skipWaiting());
-                        self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
-                        self.addEventListener('fetch', (e) => {});
-                    `;
-                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
-                    const swURL = URL.createObjectURL(swBlob);
-                    navigator.serviceWorker.register(swURL).catch(() => {});
-                }
-            } catch (err) {
-                console.warn('PWA setup skipped:', err);
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('./sw.js').catch((err) => {
+                    console.warn('SW registration skipped:', err);
+                });
             }
         }
 
