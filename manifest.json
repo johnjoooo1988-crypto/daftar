@@ -1,0 +1,27 @@
+{
+"name": "دَفْتَر (Daftar) — مساحة إعداد العظات",
+"short_name": "دَفْتَر",
+"description": "مساحة احترافية لتحضير العظات والموضوعات مع وضع المنبر وبنك المقتطفات.",
+"start_url": "./index.html",
+"scope": "./",
+"display": "standalone",
+"orientation": "portrait-primary",
+"background_color": "#F8F7F4",
+"theme_color": "#1E293B",
+"dir": "rtl",
+"lang": "ar",
+"icons": [
+{
+"src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%231E293B'/%3E%3Crect x='12' y='12' width='168' height='168' rx='36' fill='none' stroke='%23D4AF72' stroke-opacity='0.3' stroke-width='4'/%3E%3Cpath d='M48 131C48 125 58 118 77 118C88 118 93 123 96 130C99 123 104 118 115 118C134 118 144 125 144 131' fill='none' stroke='%23D4AF72' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M96 130V88' stroke='%23D4AF72' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M67 101L123 45C131 37 142 42 138 56C131 75 115 90 94 98L67 101Z' fill='%23D4AF72'/%3E%3Cpath d='M67 101L104 64' stroke='%231E293B' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E",
+"sizes": "192x192",
+"type": "image/svg+xml",
+"purpose": "any maskable"
+},
+{
+"src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%231E293B'/%3E%3Crect x='32' y='32' width='448' height='448' rx='96' fill='none' stroke='%23D4AF72' stroke-opacity='0.3' stroke-width='10'/%3E%3Cpath d='M128 349C128 333 155 315 205 315C235 315 248 328 256 347C264 328 277 315 307 315C357 315 384 333 384 349' fill='none' stroke='%23D4AF72' stroke-width='19' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M256 347V235' stroke='%23D4AF72' stroke-width='15' stroke-linecap='round'/%3E%3Cpath d='M179 269L328 120C349 99 379 112 368 149C349 200 307 240 251 261L179 269Z' fill='%23D4AF72'/%3E%3Cpath d='M179 269L277 171' stroke='%231E293B' stroke-width='11' stroke-linecap='round'/%3E%3C/svg%3E",
+"sizes": "512x512",
+"type": "image/svg+xml",
+"purpose": "any maskable"
+}
+]
+}
